@@ -1,0 +1,144 @@
+{
+  "_readme": "One entry per model alias of design.yaml. hf_id + revision: the Hugging Face repo and the commit the weights are downloaded at (last commit before 2026-09-02, the first public presentation of the human results). Weights come from the cluster's Hugging Face cache (downloaded beforehand, jobs run offline). engine: arguments for vllm.LLM. env: environment variables set before vLLM starts. thinking_kwargs: chat_template_kwargs for reasoning off/on (null = not available). think_start/think_end: tags around the reasoning in the output; think_start_in_prompt: the chat template already opens the reasoning, so the output starts with it and holds only the end tag. skip_special_tokens false: keep tags that are special tokens, so reasoning and answer can be split. Checked against each repo's chat template at the pinned revision and the vLLM recipes (recipes.vllm.ai). VERIFY = to be confirmed by a technical test run.",
+  "_vllm": "vLLM 0.35.0 for all models. GPUs per model: models.txt (run.py --tp overrides engine.tensor_parallel_size).",
+  "deepseek-v4-flash": {
+    "hf_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+    "revision_date": "2026-08-01",
+    "weights_gb": 167,
+    "engine": {
+      "tensor_parallel_size": 4,
+      "enable_expert_parallel": true,
+      "tokenizer_mode": "deepseek_v4",
+      "kv_cache_dtype": "fp8",
+      "block_size": 256,
+      "max_model_len": 65536,
+      "gpu_memory_utilization": 0.9,
+      "trust_remote_code": true
+    },
+    "env": {},
+    "thinking_kwargs": {
+      "off": {
+        "thinking": false
+      },
+      "on": {
+        "thinking": true,
+        "reasoning_effort": "low"
+      }
+    },
+    "think_start": "<think>",
+    "think_end": "</think>",
+    "think_start_in_prompt": true,
+    "skip_special_tokens": false,
+    "guided_json": false,
+    "_notes": "No Jinja chat template; vLLM encodes with tokenizer_mode deepseek_v4 (same as the repo's encoding/encoding_dsv4.py). Reasoning on = thinking mode at effort 'low', set explicitly. Reason: the repo's encoding_dsv4.py has DEFAULT_REASONING_EFFORT = 'low' ('low' adds no text to the prompt; 'high'/'max' prepend an instruction to reason exhaustively), but vLLM 0.35.0 (vllm/tokenizers/deepseek_v4.py) uses 'high' when thinking is on and no reasoning_effort is passed (a first technical test run ran at 'high'). Weights: FP4 experts + FP8 rest."
+  },
+  "minimax-m3": {
+    "hf_id": "MiniMaxAI/MiniMax-M3",
+    "revision": "f0e1c1e04d40177e4673a22097036854f536e9c0",
+    "revision_date": "2026-07-23",
+    "weights_gb": 854,
+    "engine": {
+      "tensor_parallel_size": 8,
+      "block_size": 128,
+      "max_model_len": 65536,
+      "gpu_memory_utilization": 0.9,
+      "trust_remote_code": true
+    },
+    "env": {},
+    "thinking_kwargs": {
+      "off": {
+        "thinking_mode": "disabled"
+      },
+      "on": {
+        "thinking_mode": "enabled"
+      }
+    },
+    "think_start": "<mm:think>",
+    "think_end": "</mm:think>",
+    "think_start_in_prompt": true,
+    "skip_special_tokens": false,
+    "guided_json": false,
+    "_notes": "BF16 original (854 GB): fits 8x H200 (1128 GB) with ~670k tokens KV cache (vLLM 0.34 notes); MXFP8 (444 GB) would be the smaller option. thinking_mode: enabled / disabled / adaptive; without the switch the template uses adaptive. 'on' = enabled (model thinks every time). Runs on a full 8-GPU node."
+  },
+  "inkling": {
+    "hf_id": "thinkingmachines/Inkling-NVFP4",
+    "revision": "42a75a99a40eb2ba1e0717db6357a0bf15205044",
+    "revision_date": "2026-07-30",
+    "weights_gb": 592,
+    "engine": {
+      "tensor_parallel_size": 8,
+      "tokenizer_mode": "inkling",
+      "max_model_len": 65536,
+      "gpu_memory_utilization": 1.0,
+      "trust_remote_code": true
+    },
+    "env": {
+      "FLASH_ATTENTION_CUTE_DSL_CACHE_ENABLED": "1"
+    },
+    "thinking_kwargs": {
+      "off": {
+        "reasoning_effort": "none"
+      },
+      "on": {}
+    },
+    "think_start": "<|content_thinking|>",
+    "think_end": "<|end_message|>",
+    "think_start_in_prompt": false,
+    "skip_special_tokens": false,
+    "guided_json": false,
+    "_notes": "Released 2026-07-15, knowledge cutoff April 2026. BF16 original is 1.9 TB (too big for one node), so the official NVFP4 export (592 GB: 4x B200 = 720 GB; vLLM recipe default 8x H200). reasoning_effort none = 0.0, default 0.9 (chat template). gpu_memory_utilization 1.0, not 0.9 as for the other models: on 4x B200 vLLM 0.35.0 needs 20.7 GiB KV cache for max_model_len 65536 and refuses to start with less; 0.9 left 16.9 GiB, 0.95 left 19.74 GiB after warm-up and CUDA graphs (technical test runs). 1.0 is vLLM's default with the extensible KV cache and by its log frees 3.49 GiB more. Full node (8 GPUs, B200 or H200 by queue, the same pool for test and final runs): on 4x B200 the KV cache holds only 74,611 tokens (1.14 requests of maximum length); estimate for 8 GPUs ~500,000 tokens on B200, ~265,000 on H200. 4x B200 stays the fallback (run.sbatch GPU argument / run.py --tp 4). Output: <|content_thinking|>...<|end_message|><|message_model|><|content_text|>answer<|end_message|>."
+  },
+  "qwen3.8-27b": {
+    "hf_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "revision_date": "2026-08-14",
+    "weights_gb": 56,
+    "engine": {
+      "tensor_parallel_size": 1,
+      "max_model_len": 65536,
+      "gpu_memory_utilization": 0.9
+    },
+    "env": {},
+    "thinking_kwargs": {
+      "off": {
+        "enable_thinking": false
+      },
+      "on": {
+        "enable_thinking": true
+      }
+    },
+    "think_start": "<think>",
+    "think_end": "</think>",
+    "think_start_in_prompt": true,
+    "skip_special_tokens": false,
+    "guided_json": false,
+    "_notes": "BF16, one copy per GPU. Reasoning on = default effort xhigh (chat template; also medium, low)."
+  },
+  "gemma4-26b-a4b": {
+    "hf_id": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "revision_date": "2026-07-20",
+    "weights_gb": 52,
+    "engine": {
+      "tensor_parallel_size": 1,
+      "max_model_len": 65536,
+      "gpu_memory_utilization": 0.9
+    },
+    "env": {},
+    "thinking_kwargs": {
+      "off": {
+        "enable_thinking": false
+      },
+      "on": {
+        "enable_thinking": true
+      }
+    },
+    "think_start": "<|channel>thought",
+    "think_end": "<channel|>",
+    "think_start_in_prompt": false,
+    "skip_special_tokens": false,
+    "guided_json": false,
+    "_notes": "Not gated (no Hugging Face token needed). BF16, one copy per GPU. enable_thinking default false; on: output <|channel>thought ... <channel|> answer."
+  }
+}

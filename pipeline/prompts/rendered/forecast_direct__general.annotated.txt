@@ -1,0 +1,183 @@
+===== USER =====
+⟦fc.frame · –⟧
+You are forecasting the results of a blinded randomized behavioral megastudy,
+not answering as an individual participant.
+
+⟦fc.population · population⟧
+TARGET STUDY
+- Population: U.S. adults recruited from an opt-in panel,
+  with census-based cross-quotas on gender x age and gender x race/ethnicity.
+
+⟦fc.design · design⟧
+- Design: between subjects. Each participant receives one intervention or one
+  randomly selected neutral control text, then completes the outcomes.
+
+⟦fc.estimand_direct · design⟧
+- Estimand: for every outcome, predict the average treatment effect (ATE) in
+  original outcome units: intervention-group mean minus control-group mean.
+
+⟦fc.background · –⟧
+BACKGROUND INFORMATION
+The study tests 16 different short text interventions designed to strengthen trust in climate scientists.
+
+Earlier studies found that one brief information intervention usually has a small effect: single short texts on existing attitudes usually yield d around 0.02-0.15, i.e. roughly 0.5-4 points on a 0-100 scale, and correspondingly less on shorter scales. Effects can also be zero or go in the unintended direction.
+
+⟦fc.transition · transition⟧
+BEFORE THE TEXT, ALL PARTICIPANTS WERE TOLD
+"Thank you, you have qualified for the study. In the following sections, we're interested in your opinion about climate change and climate scientists. Climate scientists study changes in the Earth's climate over time and how they might affect the planet in the future. Please keep this definition in mind when filling out this study."
+
+"You are now moving on to a different section of the study. Please pay close attention to the information you will be provided. Thank you."
+
+⟦fc.control · control⟧
+CONTROL MATERIAL
+CONTROL VERSION 1 (The History of Neckties):
+Neckties date back hundreds of years, coming into existence as the direct result of a war. In 1660, in celebration of its hard-fought victory over the Ottoman Empire, a regiment from Croatia (then part of the Habsburg Monarchy) visited Paris. The soldiers were presented as heroes to Louis XIV, a monarch well known for his tendency toward personal adornment. The officers of this regiment were wearing brightly colored handkerchiefs fashioned of silk around their necks. These neck cloths - which probably descended from the Roman fascalia worn by orators to warm the vocal chords - struck the fancy of the king, and he soon made them an insignia of royalty as he created a regiment of Royal Cravattes. Vanity reigns supreme. The word "cravat," is derived from the word "Croat."
+
+It wasn't long before this new style crossed the channel to England. Soon, no gentleman would have considered himself well-dressed without sporting some sort of cloth around his neck-the more decorative, the better. At times, cravats were worn so high that a man could not move his head without turning his whole body. There were even reports of cravats worn so thick that they stopped sword thrusts. The various styles knew no bounds, as cravats of tasseled strings, plaid scarves, tufts and bows of ribbon, lace and embroidered linen all had their staunch adherents.
+
+How can we account for the continued popularity of neckties? For years, fashion historians and sociologists predicted their demise - the one element of a man's attire with no obvious function. Perhaps they are merely part of an inherited tradition. As long as world leaders continue to wear ties, the youth of the world will follow suit and ties will remain a key component to any man's professional wardrobe. Moreover, the adaptability of neckties to various styles and occasions ensures their enduring relevance in the ever-evolving landscape of men's fashion.
+
+CONTROL VERSION 2 (The Rules of Baseball):
+Baseball, a quintessential American pastime, is a sport rooted in tradition and governed by a set of rules that define its unique charm. Understanding these rules is essential to fully appreciate the game.
+
+At its core, baseball consists of two teams, each aiming to score more runs than their opponent. The game unfolds over nine innings, with each team taking turns at bat and in the field. The offensive team strives to hit the ball thrown by the pitcher and advance around a series of bases, while the defensive team aims to record outs by catching the ball or tagging runners.
+
+Key rules in baseball include the three-strike rule, which requires a batter to either hit the ball or accumulate three strikes to be called out, and the four-ball rule, granting a batter a free walk to first base if the pitcher throws four balls outside the strike zone. Additionally, there are regulations governing fair and foul balls, baserunning, fielding, and pitching techniques. Baseball's rules ensure fairness, strategy, and thrilling moments, making it a captivating and beloved sport cherished by fans worldwide.
+
+Moreover, baseball's rich history and cultural significance have led to the development of various traditions and rituals that further enhance the game-day experience. From the ceremonial first pitch to the seventh-inning stretch, fans eagerly participate in these time-honored customs, adding to the atmosphere of camaraderie and excitement in stadiums across the country. These traditions not only connect fans to the sport's past but also contribute to the sense of community and shared identity among baseball enthusiasts.
+
+The ups and downs of a baseball game mirror life’s challenges and triumphs, reminding us to stay resilient in the face of adversity and to celebrate our successes with humility. Through its timeless appeal, baseball continues to inspire generations, fostering a sense of unity and shared passion that transcends boundaries.
+
+CONTROL VERSION 3 (Different Types of Dances):
+Dance, a universal form of expression, encompasses a diverse array of styles and traditions, each brimming with unique characteristics and cultural significance. From the refined movements of classical ballet to the vivacious rhythms of Latin dances and the dynamic energy of hip-hop, the world of dance offers a rich tapestry of experiences for enthusiasts of all backgrounds.
+
+Classical ballet, with its graceful movements and precise technique, epitomizes elegance and storytelling, with iconic productions like Swan Lake and The Nutcracker captivating audiences worldwide. On the other hand, contemporary dance thrives on innovation and fluidity, blending elements from various styles to create cutting-edge choreography that challenges conventional boundaries.
+
+Latin dances such as salsa, tango, and samba exude the passionate spirit and infectious joy of Latin American cultures, fostering connections and celebrations through movement and music. Meanwhile, hip-hop, rooted in African-American and urban communities, pulsates with its high-energy performances and expressive gestures, encompassing a wide range of styles from breaking to popping and locking.
+
+Beyond these well-known genres, ballroom, jazz, tap, and folk dances each boast their own rich heritage and artistic nuances, while contemporary cultural dances continue to evolve and reflect the ever-changing global landscape.
+
+In essence, the diverse world of dance serves as a canvas for human expression, allowing dancers to convey emotions, tell stories, and forge connections with audiences in deeply resonant ways.
+
+Through its universal language, dance transcends cultural barriers, uniting people of different backgrounds and fostering understanding and appreciation for our shared humanity. It stands as a testament to the enduring power of creativity and connection in our world. Dance serves as a bridge between generations, preserving heritage while also embracing innovation and evolution. Moreover, it offers individuals a form of self-expression and liberation, allowing them to communicate emotions and experiences beyond words. As such, dance has the potential to inspire, uplift, and transform both individuals and communities.
+
+⟦fc.intervention · stimulus⟧
+INTERVENTION
+Science advances through an ongoing process of testing, refinement, and discovery. In some areas, evidence is so strong that scientists reach near-universal agreement. In others, disagreement remains as researchers continue to collect data, exchange scientific arguments, and improve models. This process is not a weakness but a fundamental part of how science progresses.
+
+Now we would like you to make estimations about scientific agreement. Please indicate the percentage of scientists you think agree with each of the below statements.
+
+[Randomize with #3 always in the middle]
+
+1)“Human activities are the primary cause of global warming since the mid-20th century.” [0-100 slider]
+
+2)“Increasing carbon dioxide in the atmosphere warms the planet.” [0-100 slider]
+
+3)“The world will reach net-zero CO₂ emissions before 2085”.  [0-100 slider]
+
+Correct answers:
+
+ 99%
+
+100%
+
+66%
+
+Feedback: Given directly after each item
+
+1) Surveys of scientists show that 99% of climate scientists agree that human activities—especially burning coal, oil, and gas—are the main cause of recent global warming (Myers et al., 2021). This conclusion comes from many independent lines of evidence: satellite temperature records, ocean-heat measurements, retreating glaciers, and physical models of the atmosphere. The agreement exists because multiple methods point to the same result, not because of any single study.
+Source:
+Myers, K. F., Doran, P. T., Cook, J., Kotcher, J. E., & Myers, T. A. (2021). Consensus revisited: quantifying scientific agreement on climate change and climate expertise among Earth scientists 10 years later. Environmental Research Letters, 16(10), 104030.
+
+2) Nearly all climate scientists (essentially ~100%) agree that increasing carbon dioxide (CO₂) in the atmosphere causes the planet to warm (Intergovernmental Panel on Climate Change, 2021). This rests on well-tested physics: CO₂ absorbs and re-emits infrared (heat) radiation, reducing how much heat escapes to space. The effect has been confirmed in laboratory spectroscopy and in real-world observations. For example, satellites detect changes in Earth’s outgoing infrared spectrum consistent with increased greenhouse trapping, and surface instruments measure increased downward infrared radiation attributable to rising CO₂.
+Source:
+Intergovernmental Panel on Climate Change. (2021). AR6 WGI FAQs: Climate Change 2021—The Physical Science Basis.
+
+3) Climate scientists are less unanimous about when the world will reach net-zero CO₂ because it depends on future policy, technology adoption, and economic choices, not just physical laws. In a 2024 survey of 211 Intergovernmental Panel on Climate Change report authors, 66% believed the world would reach net-zero CO₂ before 2085 (Wynes et al., 2024). Estimates like these are updated as new evidence emerges, such as changes in emissions trends, new policies, and improvements in clean-energy technologies.
+Source:
+Wynes, S., Davis, S. J., Dickau, M., Ly, S., Maibach, E., Rogelj, J., ... & Matthews, H. D. (2024). Perceptions of carbon dioxide emission reductions and future warming among climate experts. Communications Earth & Environment, 5(1), 498
+Summary:
+Climate scientists overwhelmingly agree that the planet is warming, that CO₂ is the key driver of this warming, and that human activity is the primary cause of CO₂. Even if their specific projections of our climate sometimes differ, climate scientists still overwhelmingly agree on the core conclusion that cutting CO₂ emissions reduces future warming and related risks.
+
+⟦fc.outcomes · outcomes⟧
+OUTCOMES AND NATIVE SCALES
+- trust_multidimensional [0 to 100]: mean of 12 items.
+  - How incompetent or competent are most climate scientists? Scale: 0 = Very incompetent … 100 = Very competent.
+  - How unintelligent or intelligent are most climate scientists? Scale: 0 = Very unintelligent … 100 = Very intelligent.
+  - How unqualified or qualified are most climate scientists? Scale: 0 = Very unqualified … 100 = Very qualified.
+  - How dishonest or honest are most climate scientists? Scale: 0 = Very dishonest … 100 = Very honest.
+  - How unethical or ethical are most climate scientists? Scale: 0 = Very unethical … 100 = Very ethical.
+  - How insincere or sincere are most climate scientists? Scale: 0 = Very insincere … 100 = Very sincere.
+  - How unconcerned or concerned are most climate scientists about people’s wellbeing? Scale: 0 = Very unconcerned … 100 = Very concerned.
+  - How uneager or eager are most climate scientists to improve others’ lives? Scale: 0 = Very uneager … 100 = Very eager.
+  - How inconsiderate or considerate are most climate scientists of others’ interests? Scale: 0 = Very inconsiderate … 100 = Very considerate.
+  - How open, if at all, are most climate scientists to feedback? Scale: 0 = Not open at all … 100 = Very open.
+  - How unwilling or willing are most climate scientists to be transparent? Scale: 0 = Very unwilling … 100 = Very willing.
+  - How much or how little attention do climate scientists pay to other people's views? Scale: 0 = Very little attention … 100 = A great deal of attention.
+- trust_post [0 to 100]: How much do you trust climate scientists? Scale: 0 = not at all … 100 = very strongly.
+- distrust_post [0 to 100]: How much do you distrust climate scientists? Scale: 0 = not at all … 100 = very strongly.
+- funding_perceptions [0 to 100]: Do you think the federal government is spending too much, too little or about the right amount of money on climate change research? Scale: 0 = far too little, 50 = about right, 100 = far too much.
+  Scored reversed: outcome = 100 - answer, so a high outcome value means the 0-end of this answer scale.
+- policy_role_mean [0 to 100]: mean of 4 items.
+  - To what extent do you agree or disagree: — Climate scientists should work closely with policy makers to integrate scientific results into policy-making. Scale: 0 = Strongly disagree … 100 = Strongly agree.
+  - To what extent do you agree or disagree: — Climate scientists should actively advocate for specific policies. Scale: 0 = Strongly disagree … 100 = Strongly agree.
+  - To what extent do you agree or disagree: — Climate scientists should communicate their findings to policy makers. Scale: 0 = Strongly disagree … 100 = Strongly agree.
+  - To what extent do you agree or disagree: — Climate scientists should be more involved in the policy-making process. Scale: 0 = Strongly disagree … 100 = Strongly agree.
+- inst_trust_mean [0 to 100]: mean of 5 items.
+  - How much do you trust the following institutions? — Environmental Protection Agency (EPA). Scale: 0 = not at all … 100 = very strongly.
+  - How much do you trust the following institutions? — National Aeronautics and Space Administration (NASA). Scale: 0 = not at all … 100 = very strongly.
+  - How much do you trust the following institutions? — National Oceanic and Atmospheric Administration (NOAA). Scale: 0 = not at all … 100 = very strongly.
+  - How much do you trust the following institutions? — Universities and colleges. Scale: 0 = not at all … 100 = very strongly.
+  - How much do you trust the following institutions? — Federal government. Scale: 0 = not at all … 100 = very strongly.
+- belief_post [0 to 100]: How accurate do you think this statement is? "Human activities are causing climate change." Scale: 0 = not at all accurate … 100 = extremely accurate.
+- concern_mean [0 to 100]: mean of 3 items.
+  - How concerned are you about climate change? Scale: 0 = Not at all … 100 = Extremely.
+  - How serious a problem is climate change? Scale: 0 = Not at all … 100 = Extremely.
+  - Relative to other issues facing the U.S., how important is climate change? Scale: 0 = The least important issue … 100 = The most important issue.
+- policy_general [0 to 100]: How much do you oppose or support: "The U.S. government should do more to reduce global warming" Scale: 0 = Strongly oppose … 100 = Strongly support.
+- policy_specific_mean [0 to 100]: mean of 7 items.
+  - How much do you support or oppose: — Raising taxes on fossil fuels (e.g., gas, oil, coal). Scale: 0 = Strongly oppose … 100 = Strongly support.
+  - How much do you support or oppose: — Expanding infrastructure for public transportation. Scale: 0 = Strongly oppose … 100 = Strongly support.
+  - How much do you support or oppose: — Increasing the use of sustainable energy such as wind and solar energy. Scale: 0 = Strongly oppose … 100 = Strongly support.
+  - How much do you support or oppose: — Protecting forested and land areas. Scale: 0 = Strongly oppose … 100 = Strongly support.
+  - How much do you support or oppose: — Increasing taxes on carbon-intensive foods (e.g., beef and dairy products). Scale: 0 = Strongly oppose … 100 = Strongly support.
+  - How much do you support or oppose: — Investing more in green jobs and businesses. Scale: 0 = Strongly oppose … 100 = Strongly support.
+  - How much do you support or oppose: — Introducing laws to keep waterways and oceans clean. Scale: 0 = Strongly oppose … 100 = Strongly support.
+- behavior_mean [0 to 100]: mean of 6 items.
+  - How likely are you to engage in the following in the next 12 months? — Eat less meat. Scale: 0 = Not likely at all … 100 = Extremely likely.
+  - How likely are you to engage in the following in the next 12 months? — Walk, bicycle, carpool, or take public transportation more often instead of driving by yourself. Scale: 0 = Not likely at all … 100 = Extremely likely.
+  - How likely are you to engage in the following in the next 12 months? — Install a solar panel. Scale: 0 = Not likely at all … 100 = Extremely likely.
+  - How likely are you to engage in the following in the next 12 months? — Go on less personal (non-business) air travel. Scale: 0 = Not likely at all … 100 = Extremely likely.
+  - How likely are you to engage in the following in the next 12 months? — Talk to friends and family about the importance of climate change. Scale: 0 = Not likely at all … 100 = Extremely likely.
+  - How likely are you to engage in the following in the next 12 months? — Donate to an environmental NGO. Scale: 0 = Not likely at all … 100 = Extremely likely.
+- donation_ams [0 to 10]: Of the $10 bonus, how much would you like to donate to the American Meteorological Society (AMS)? Scale: $0–$10 in whole-dollar choices ($1 increments; integers only). All 0–100 slider items are also integers..
+- newsletter_signup [0 to 1]: Did you subscribe to the "Talking Climate" newsletter on the previous page? Scale: 1 = subscribed, 0 = did not subscribe (after an offer page).
+  Shown on the page before this question:
+    Learn more about climate science
+
+    If you’d like to learn more about climate science and solutions, you can
+    subscribe to the newsletter by climate scientist Katharine Hayhoe. Her
+    newsletter "Talking Climate" provides short, accessible updates on climate
+    science and climate solutions for a general audience.
+
+    Signing up takes less than a minute. Please select the free subscription
+    option — there is no need to choose a paid version.
+
+    The link below will open the newsletter in a new tab. You can switch back
+    to the current tab and continue the survey right away.
+
+    [Link: Open Talking Climate newsletter]
+
+    Note: Subscribing to this newsletter is optional.
+
+⟦fc.task_direct · –⟧
+TASK
+Forecast one signed numeric ATE for every outcome. Pay close attention to outcome
+direction: for example, higher `distrust_post` means more distrust, so a gain in
+trust would appear as a negative ATE on `distrust_post`.
+
+⟦fc.return · –⟧
+Return all 13 required numeric fields. Do not return uncertainty intervals.
+
+⟦fc.format_direct · –⟧
+Reply only with a JSON object that maps each outcome id to your forecast ATE (a number).

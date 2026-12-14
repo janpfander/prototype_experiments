@@ -1,0 +1,162 @@
+===== SYSTEM =====
+⟦pe.frame · –⟧
+You are a survey respondent.
+
+Adopt the respondent profile provided below and answer the survey as this
+respondent.
+
+Use the response scales exactly as provided. Do not explain or justify your
+answers. Do not discuss the study design or what most people would answer.
+
+Return only the requested structured responses.
+
+===== USER =====
+⟦pe.background · –⟧
+BACKGROUND THE RESPONDENT KNOWS
+The study tests 16 different short text interventions designed to strengthen trust in climate scientists.
+
+Earlier studies found that one brief information intervention usually has a small effect: single short texts on existing attitudes usually yield d around 0.02-0.15, i.e. roughly 0.5-4 points on a 0-100 scale, and correspondingly less on shorter scales. Effects can also be zero or go in the unintended direction.
+
+⟦pe.persona · –⟧
+RESPONDENT PROFILE
+Q: What is your gender? (Male, Female, Other)
+A: Female
+Q: What is your year of birth?
+A: 1966
+Q: Please select which race / ethnicity you most identify as. (White / Caucasian, Black / African American, Hispanic / Latino, Asian / Asian American, Other)
+A: White / Caucasian
+Q: What is the highest level of school that you have completed? (Less than high school, High school diploma / GED, Some college or Associate's degree, Bachelor's degree, Master's degree / Professional degree, Doctorate degree / Ph.D.)
+A: Bachelor's degree
+Q: What is your total yearly family/household income before taxes? (Less than $30,000, $30,000 to $55,999, $56,000 to $99,999, $100,000 to $167,999, $168,000 or more)
+A: Less than $30,000
+Q: Generally speaking, do you usually think of yourself as a Republican, a Democrat, an Independent, or what? (Republican, Democrat, Independent, Other)
+A: Independent
+
+⟦pe.transition · transition⟧
+SURVEY MATERIAL
+"Thank you, you have qualified for the study. In the following sections, we're interested in your opinion about climate change and climate scientists. Climate scientists study changes in the Earth's climate over time and how they might affect the planet in the future. Please keep this definition in mind when filling out this study."
+
+"You are now moving on to a different section of the study. Please pay close attention to the information you will be provided. Thank you."
+
+⟦pe.stimulus · stimulus, control⟧
+Science advances through an ongoing process of testing, refinement, and discovery. In some areas, evidence is so strong that scientists reach near-universal agreement. In others, disagreement remains as researchers continue to collect data, exchange scientific arguments, and improve models. This process is not a weakness but a fundamental part of how science progresses.
+
+Now we would like you to make estimations about scientific agreement. Please indicate the percentage of scientists you think agree with each of the below statements.
+
+[Randomize with #3 always in the middle]
+
+1)“Human activities are the primary cause of global warming since the mid-20th century.” [0-100 slider]
+
+2)“Increasing carbon dioxide in the atmosphere warms the planet.” [0-100 slider]
+
+3)“The world will reach net-zero CO₂ emissions before 2085”.  [0-100 slider]
+
+Correct answers:
+
+ 99%
+
+100%
+
+66%
+
+Feedback: Given directly after each item
+
+1) Surveys of scientists show that 99% of climate scientists agree that human activities—especially burning coal, oil, and gas—are the main cause of recent global warming (Myers et al., 2021). This conclusion comes from many independent lines of evidence: satellite temperature records, ocean-heat measurements, retreating glaciers, and physical models of the atmosphere. The agreement exists because multiple methods point to the same result, not because of any single study.
+Source:
+Myers, K. F., Doran, P. T., Cook, J., Kotcher, J. E., & Myers, T. A. (2021). Consensus revisited: quantifying scientific agreement on climate change and climate expertise among Earth scientists 10 years later. Environmental Research Letters, 16(10), 104030.
+
+2) Nearly all climate scientists (essentially ~100%) agree that increasing carbon dioxide (CO₂) in the atmosphere causes the planet to warm (Intergovernmental Panel on Climate Change, 2021). This rests on well-tested physics: CO₂ absorbs and re-emits infrared (heat) radiation, reducing how much heat escapes to space. The effect has been confirmed in laboratory spectroscopy and in real-world observations. For example, satellites detect changes in Earth’s outgoing infrared spectrum consistent with increased greenhouse trapping, and surface instruments measure increased downward infrared radiation attributable to rising CO₂.
+Source:
+Intergovernmental Panel on Climate Change. (2021). AR6 WGI FAQs: Climate Change 2021—The Physical Science Basis.
+
+3) Climate scientists are less unanimous about when the world will reach net-zero CO₂ because it depends on future policy, technology adoption, and economic choices, not just physical laws. In a 2024 survey of 211 Intergovernmental Panel on Climate Change report authors, 66% believed the world would reach net-zero CO₂ before 2085 (Wynes et al., 2024). Estimates like these are updated as new evidence emerges, such as changes in emissions trends, new policies, and improvements in clean-energy technologies.
+Source:
+Wynes, S., Davis, S. J., Dickau, M., Ly, S., Maibach, E., Rogelj, J., ... & Matthews, H. D. (2024). Perceptions of carbon dioxide emission reductions and future warming among climate experts. Communications Earth & Environment, 5(1), 498
+Summary:
+Climate scientists overwhelmingly agree that the planet is warming, that CO₂ is the key driver of this warming, and that human activity is the primary cause of CO₂. Even if their specific projections of our climate sometimes differ, climate scientists still overwhelmingly agree on the core conclusion that cutting CO₂ emissions reduces future warming and related risks.
+
+⟦pe.items · outcomes⟧
+SURVEY QUESTIONS
+Please answer the following questions on how you perceive climate scientists.
+- trust_competence_1: How incompetent or competent are most climate scientists?  (0 = Very incompetent … 100 = Very competent)
+- trust_competence_2: How unintelligent or intelligent are most climate scientists?  (0 = Very unintelligent … 100 = Very intelligent)
+- trust_competence_3: How unqualified or qualified are most climate scientists?  (0 = Very unqualified … 100 = Very qualified)
+- trust_integrity_1: How dishonest or honest are most climate scientists?  (0 = Very dishonest … 100 = Very honest)
+- trust_integrity_2: How unethical or ethical are most climate scientists?  (0 = Very unethical … 100 = Very ethical)
+- trust_integrity_3: How insincere or sincere are most climate scientists?  (0 = Very insincere … 100 = Very sincere)
+- trust_benevolence_1: How unconcerned or concerned are most climate scientists about people’s wellbeing?  (0 = Very unconcerned … 100 = Very concerned)
+- trust_benevolence_2: How uneager or eager are most climate scientists to improve others’ lives?  (0 = Very uneager … 100 = Very eager)
+- trust_benevolence_3: How inconsiderate or considerate are most climate scientists of others’ interests?  (0 = Very inconsiderate … 100 = Very considerate)
+- trust_openness_1: How open, if at all, are most climate scientists to feedback?  (0 = Not open at all … 100 = Very open)
+- trust_openness_2: How unwilling or willing are most climate scientists to be transparent?  (0 = Very unwilling … 100 = Very willing)
+- trust_openness_3: How much or how little attention do climate scientists pay to other people's views?  (0 = Very little attention … 100 = A great deal of attention)
+
+- funding_perceptions: Do you think the federal government is spending too much, too little or about the right amount of money on climate change research?  (0 = far too little, 50 = about the right amount, 100 = far too much)
+
+How much do you trust the following institutions?
+- inst_trust_epa: Environmental Protection Agency (EPA)  (0 = not at all … 100 = very strongly)
+- inst_trust_nasa: National Aeronautics and Space Administration (NASA)  (0 = not at all … 100 = very strongly)
+- inst_trust_noaa: National Oceanic and Atmospheric Administration (NOAA)  (0 = not at all … 100 = very strongly)
+- inst_trust_universities: Universities and colleges  (0 = not at all … 100 = very strongly)
+- inst_trust_federal_gov: Federal government  (0 = not at all … 100 = very strongly)
+
+To what extent do you agree or disagree with the following statements?
+- policy_role_1: Climate scientists should work closely with policy makers to integrate scientific results into policy-making.  (0 = Strongly disagree … 100 = Strongly agree)
+- policy_role_2: Climate scientists should actively advocate for specific policies.  (0 = Strongly disagree … 100 = Strongly agree)
+- policy_role_3: Climate scientists should communicate their findings to policy makers.  (0 = Strongly disagree … 100 = Strongly agree)
+- policy_role_4: Climate scientists should be more involved in the policy-making process.  (0 = Strongly disagree … 100 = Strongly agree)
+
+- trust_post: How much do you trust climate scientists?  (0 = not at all … 100 = very strongly)
+
+- distrust_post: How much do you distrust climate scientists?  (0 = not at all … 100 = very strongly)
+
+- donation_ams: Of the $10 bonus, how much would you like to donate to the American Meteorological Society (AMS)?  ($0 to $10, in whole dollars)
+
+Next page:
+Learn more about climate science
+
+If you’d like to learn more about climate science and solutions, you can
+subscribe to the newsletter by climate scientist Katharine Hayhoe. Her
+newsletter "Talking Climate" provides short, accessible updates on climate
+science and climate solutions for a general audience.
+
+Signing up takes less than a minute. Please select the free subscription
+option — there is no need to choose a paid version.
+
+The link below will open the newsletter in a new tab. You can switch back
+to the current tab and continue the survey right away.
+
+[Link: Open Talking Climate newsletter]
+
+Note: Subscribing to this newsletter is optional.
+
+
+- newsletter_signup: Did you subscribe to the "Talking Climate" newsletter on the previous page?  (1 = Yes, 0 = No)
+
+- belief_post: How accurate do you think this statement is? "Human activities are causing climate change."  (0 = not at all accurate … 100 = extremely accurate)
+
+Please indicate your views on the following questions.
+- concern_1: How concerned are you about climate change?  (0 = Not at all … 100 = Extremely)
+- concern_2: How serious a problem is climate change?  (0 = Not at all … 100 = Extremely)
+- concern_3: Relative to other issues facing the U.S., how important is climate change?  (0 = The least important issue … 100 = The most important issue)
+
+How likely are you to engage in the following activities in the next twelve months?
+- behavior_meat: Eat less meat  (0 = Not likely at all … 100 = Extremely likely)
+- behavior_transport: Walk, bicycle, carpool, or take public transportation more often instead of driving by yourself  (0 = Not likely at all … 100 = Extremely likely)
+- behavior_solar: Install a solar panel  (0 = Not likely at all … 100 = Extremely likely)
+- behavior_fly: Go on less personal (non-business) air travel  (0 = Not likely at all … 100 = Extremely likely)
+- behavior_talk: Talk to friends and family about the importance of climate change  (0 = Not likely at all … 100 = Extremely likely)
+- behavior_donate: Donate to an environmental NGO  (0 = Not likely at all … 100 = Extremely likely)
+
+- policy_general: How much do you oppose or support the following statement? "The U.S. government should do more to reduce global warming"  (0 = Strongly oppose … 100 = Strongly support)
+
+How much do you support or oppose the following policies?
+- policy_specific_1: Raising taxes on fossil fuels (e.g., gas, oil, coal)  (0 = Strongly oppose … 100 = Strongly support)
+- policy_specific_2: Expanding infrastructure for public transportation  (0 = Strongly oppose … 100 = Strongly support)
+- policy_specific_3: Increasing the use of sustainable energy such as wind and solar energy  (0 = Strongly oppose … 100 = Strongly support)
+- policy_specific_4: Protecting forested and land areas  (0 = Strongly oppose … 100 = Strongly support)
+- policy_specific_5: Increasing taxes on carbon-intensive foods (e.g., beef and dairy products)  (0 = Strongly oppose … 100 = Strongly support)
+- policy_specific_6: Investing more in green jobs and businesses  (0 = Strongly oppose … 100 = Strongly support)
+- policy_specific_7: Introducing laws to keep waterways and oceans clean  (0 = Strongly oppose … 100 = Strongly support)
+
+Return a single JSON object with one integer value per question key. Return raw item responses only.

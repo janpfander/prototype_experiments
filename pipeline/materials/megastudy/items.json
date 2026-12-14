@@ -1,0 +1,621 @@
+[
+ {
+  "item": "trust_competence_1",
+  "outcome": "trust_multidimensional",
+  "question": "How incompetent or competent are most climate scientists?",
+  "scale": "0 = Very incompetent … 100 = Very competent",
+  "survey": {
+   "qualtrics_var": "trust_competent_1",
+   "order": 0,
+   "block": "Competence",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How incompetent or competent are most climate scientists?",
+   "scale_text": "0 = Very incompetent … 100 = Very competent"
+  }
+ },
+ {
+  "item": "trust_competence_2",
+  "outcome": "trust_multidimensional",
+  "question": "How unintelligent or intelligent are most climate scientists?",
+  "scale": "0 = Very unintelligent … 100 = Very intelligent",
+  "survey": {
+   "qualtrics_var": "trust_intelligent_1",
+   "order": 1,
+   "block": "Competence",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How unintelligent or intelligent are most climate scientists?",
+   "scale_text": "0 = Very unintelligent … 100 = Very intelligent"
+  }
+ },
+ {
+  "item": "trust_competence_3",
+  "outcome": "trust_multidimensional",
+  "question": "How unqualified or qualified are most climate scientists?",
+  "scale": "0 = Very unqualified … 100 = Very qualified",
+  "survey": {
+   "qualtrics_var": "trust_qualified_1",
+   "order": 2,
+   "block": "Competence",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How unqualified or qualified are most climate scientists?",
+   "scale_text": "0 = Very unqualified … 100 = Very qualified"
+  }
+ },
+ {
+  "item": "trust_integrity_1",
+  "outcome": "trust_multidimensional",
+  "question": "How dishonest or honest are most climate scientists?",
+  "scale": "0 = Very dishonest … 100 = Very honest",
+  "survey": {
+   "qualtrics_var": "trust_honest_1",
+   "order": 3,
+   "block": "Integrity",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How dishonest or honest are most climate scientists?",
+   "scale_text": "0 = Very dishonest … 100 = Very honest"
+  }
+ },
+ {
+  "item": "trust_integrity_2",
+  "outcome": "trust_multidimensional",
+  "question": "How unethical or ethical are most climate scientists?",
+  "scale": "0 = Very unethical … 100 = Very ethical",
+  "survey": {
+   "qualtrics_var": "trust_ethical_1",
+   "order": 4,
+   "block": "Integrity",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How unethical or ethical are most climate scientists?",
+   "scale_text": "0 = Very unethical … 100 = Very ethical"
+  }
+ },
+ {
+  "item": "trust_integrity_3",
+  "outcome": "trust_multidimensional",
+  "question": "How insincere or sincere are most climate scientists?",
+  "scale": "0 = Very insincere … 100 = Very sincere",
+  "survey": {
+   "qualtrics_var": "trust_sincere_1",
+   "order": 5,
+   "block": "Integrity",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How insincere or sincere are most climate scientists?",
+   "scale_text": "0 = Very insincere … 100 = Very sincere"
+  }
+ },
+ {
+  "item": "trust_benevolence_1",
+  "outcome": "trust_multidimensional",
+  "question": "How unconcerned or concerned are most climate scientists about people’s wellbeing?",
+  "scale": "0 = Very unconcerned … 100 = Very concerned",
+  "survey": {
+   "qualtrics_var": "trust_concerned_1",
+   "order": 6,
+   "block": "Benevolence",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How unconcerned or concerned are most climate scientists about people’s wellbeing?",
+   "scale_text": "0 = Very unconcerned … 100 = Very concerned"
+  }
+ },
+ {
+  "item": "trust_benevolence_2",
+  "outcome": "trust_multidimensional",
+  "question": "How uneager or eager are most climate scientists to improve others’ lives?",
+  "scale": "0 = Very uneager … 100 = Very eager",
+  "survey": {
+   "qualtrics_var": "trust_improve_1",
+   "order": 7,
+   "block": "Benevolence",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How uneager or eager are most climate scientists to improve others’ lives?",
+   "scale_text": "0 = Very uneager … 100 = Very eager"
+  }
+ },
+ {
+  "item": "trust_benevolence_3",
+  "outcome": "trust_multidimensional",
+  "question": "How inconsiderate or considerate are most climate scientists of others’ interests?",
+  "scale": "0 = Very inconsiderate … 100 = Very considerate",
+  "survey": {
+   "qualtrics_var": "trust_considerate_1",
+   "order": 8,
+   "block": "Benevolence",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How inconsiderate or considerate are most climate scientists of others’ interests?",
+   "scale_text": "0 = Very inconsiderate … 100 = Very considerate"
+  }
+ },
+ {
+  "item": "trust_openness_1",
+  "outcome": "trust_multidimensional",
+  "question": "How open, if at all, are most climate scientists to feedback?",
+  "scale": "0 = Not open at all … 100 = Very open",
+  "survey": {
+   "qualtrics_var": "trust_feedback_1",
+   "order": 9,
+   "block": "Openness",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How open, if at all, are most climate scientists to feedback?",
+   "scale_text": "0 = Not open at all … 100 = Very open"
+  }
+ },
+ {
+  "item": "trust_openness_2",
+  "outcome": "trust_multidimensional",
+  "question": "How unwilling or willing are most climate scientists to be transparent?",
+  "scale": "0 = Very unwilling … 100 = Very willing",
+  "survey": {
+   "qualtrics_var": "trust_transparent_1",
+   "order": 10,
+   "block": "Openness",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How unwilling or willing are most climate scientists to be transparent?",
+   "scale_text": "0 = Very unwilling … 100 = Very willing"
+  }
+ },
+ {
+  "item": "trust_openness_3",
+  "outcome": "trust_multidimensional",
+  "question": "How much or how little attention do climate scientists pay to other people's views?",
+  "scale": "0 = Very little attention … 100 = A great deal of attention",
+  "survey": {
+   "qualtrics_var": "trust_attention_1",
+   "order": 11,
+   "block": "Openness",
+   "intro": "Please answer the following questions on how you perceive climate scientists.",
+   "text": "How much or how little attention do climate scientists pay to other people's views?",
+   "scale_text": "0 = Very little attention … 100 = A great deal of attention"
+  }
+ },
+ {
+  "item": "trust_post",
+  "outcome": "trust_post",
+  "question": "How much do you trust climate scientists?",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "trust_post_1",
+   "order": 22,
+   "block": "Single-item trust in climate scientists",
+   "intro": null,
+   "text": "How much do you trust climate scientists?",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "distrust_post",
+  "outcome": "distrust_post",
+  "question": "How much do you distrust climate scientists?",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "distrust_1",
+   "order": 23,
+   "block": "Single-item distrust in climate scientists",
+   "intro": null,
+   "text": "How much do you distrust climate scientists?",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "funding_perceptions",
+  "outcome": "funding_perceptions",
+  "question": "Do you think the federal government is spending too much, too little or about the right amount of money on climate change research? (reverse-coded in cleaning)",
+  "scale": "0 = far too little, 50 = about right, 100 = far too much",
+  "survey": {
+   "qualtrics_var": "funding_5",
+   "order": 12,
+   "block": "Funding for research on climate change",
+   "intro": null,
+   "text": "Do you think the federal government is spending too much, too little or about the right amount of money on climate change research?",
+   "scale_text": "0 = far too little, 50 = about the right amount, 100 = far too much"
+  },
+  "reverse": true,
+  "note": "asked as funding_5 (100 = far too much); outcome = 100 - answer"
+ },
+ {
+  "item": "policy_role_1",
+  "outcome": "policy_role_mean",
+  "question": "To what extent do you agree or disagree: — Climate scientists should work closely with policy makers to integrate scientific results into policy-making.",
+  "scale": "0 = Strongly disagree … 100 = Strongly agree",
+  "survey": {
+   "qualtrics_var": "policy_1_1",
+   "order": 18,
+   "block": "Scientists' role in policy making",
+   "intro": "To what extent do you agree or disagree with the following statements?",
+   "text": "Climate scientists should work closely with policy makers to integrate scientific results into policy-making.",
+   "scale_text": "0 = Strongly disagree … 100 = Strongly agree"
+  }
+ },
+ {
+  "item": "policy_role_2",
+  "outcome": "policy_role_mean",
+  "question": "To what extent do you agree or disagree: — Climate scientists should actively advocate for specific policies.",
+  "scale": "0 = Strongly disagree … 100 = Strongly agree",
+  "survey": {
+   "qualtrics_var": "policy_2_1",
+   "order": 19,
+   "block": "Scientists' role in policy making",
+   "intro": "To what extent do you agree or disagree with the following statements?",
+   "text": "Climate scientists should actively advocate for specific policies.",
+   "scale_text": "0 = Strongly disagree … 100 = Strongly agree"
+  }
+ },
+ {
+  "item": "policy_role_3",
+  "outcome": "policy_role_mean",
+  "question": "To what extent do you agree or disagree: — Climate scientists should communicate their findings to policy makers.",
+  "scale": "0 = Strongly disagree … 100 = Strongly agree",
+  "survey": {
+   "qualtrics_var": "policy_3_1",
+   "order": 20,
+   "block": "Scientists' role in policy making",
+   "intro": "To what extent do you agree or disagree with the following statements?",
+   "text": "Climate scientists should communicate their findings to policy makers.",
+   "scale_text": "0 = Strongly disagree … 100 = Strongly agree"
+  }
+ },
+ {
+  "item": "policy_role_4",
+  "outcome": "policy_role_mean",
+  "question": "To what extent do you agree or disagree: — Climate scientists should be more involved in the policy-making process.",
+  "scale": "0 = Strongly disagree … 100 = Strongly agree",
+  "survey": {
+   "qualtrics_var": "policy_4_1",
+   "order": 21,
+   "block": "Scientists' role in policy making",
+   "intro": "To what extent do you agree or disagree with the following statements?",
+   "text": "Climate scientists should be more involved in the policy-making process.",
+   "scale_text": "0 = Strongly disagree … 100 = Strongly agree"
+  }
+ },
+ {
+  "item": "inst_trust_epa",
+  "outcome": "inst_trust_mean",
+  "question": "How much do you trust the following institutions? — Environmental Protection Agency (EPA)",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "inst_trust_epa_1",
+   "order": 13,
+   "block": "Trust in climate scientific institutions and the government",
+   "intro": "How much do you trust the following institutions?",
+   "text": "Environmental Protection Agency (EPA)",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "inst_trust_nasa",
+  "outcome": "inst_trust_mean",
+  "question": "How much do you trust the following institutions? — National Aeronautics and Space Administration (NASA)",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "inst_trust_nasa_1",
+   "order": 14,
+   "block": "Trust in climate scientific institutions and the government",
+   "intro": "How much do you trust the following institutions?",
+   "text": "National Aeronautics and Space Administration (NASA)",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "inst_trust_noaa",
+  "outcome": "inst_trust_mean",
+  "question": "How much do you trust the following institutions? — National Oceanic and Atmospheric Administration (NOAA)",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "inst_trust_noaa_1",
+   "order": 15,
+   "block": "Trust in climate scientific institutions and the government",
+   "intro": "How much do you trust the following institutions?",
+   "text": "National Oceanic and Atmospheric Administration (NOAA)",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "inst_trust_universities",
+  "outcome": "inst_trust_mean",
+  "question": "How much do you trust the following institutions? — Universities and colleges",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "inst_trust_uni_1",
+   "order": 16,
+   "block": "Trust in climate scientific institutions and the government",
+   "intro": "How much do you trust the following institutions?",
+   "text": "Universities and colleges",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "inst_trust_federal_gov",
+  "outcome": "inst_trust_mean",
+  "question": "How much do you trust the following institutions? — Federal government",
+  "scale": "0 = not at all … 100 = very strongly",
+  "survey": {
+   "qualtrics_var": "inst_trust_gov_1",
+   "order": 17,
+   "block": "Trust in climate scientific institutions and the government",
+   "intro": "How much do you trust the following institutions?",
+   "text": "Federal government",
+   "scale_text": "0 = not at all … 100 = very strongly"
+  }
+ },
+ {
+  "item": "belief_post",
+  "outcome": "belief_post",
+  "question": "How accurate do you think this statement is? \"Human activities are causing climate change.\"",
+  "scale": "0 = not at all accurate … 100 = extremely accurate",
+  "survey": {
+   "qualtrics_var": "belief_post_1",
+   "order": 26,
+   "block": "Belief in climate change (post-treatment)",
+   "intro": null,
+   "text": "How accurate do you think this statement is? \"Human activities are causing climate change.\"",
+   "scale_text": "0 = not at all accurate … 100 = extremely accurate"
+  }
+ },
+ {
+  "item": "concern_1",
+  "outcome": "concern_mean",
+  "question": "How concerned are you about climate change?",
+  "scale": "0 = Not at all … 100 = Extremely",
+  "survey": {
+   "qualtrics_var": "concern_1_1",
+   "order": 27,
+   "block": "Climate change concern",
+   "intro": "Please indicate your views on the following questions.",
+   "text": "How concerned are you about climate change?",
+   "scale_text": "0 = Not at all … 100 = Extremely"
+  }
+ },
+ {
+  "item": "concern_2",
+  "outcome": "concern_mean",
+  "question": "How serious a problem is climate change?",
+  "scale": "0 = Not at all … 100 = Extremely",
+  "survey": {
+   "qualtrics_var": "concern_2_1",
+   "order": 28,
+   "block": "Climate change concern",
+   "intro": "Please indicate your views on the following questions.",
+   "text": "How serious a problem is climate change?",
+   "scale_text": "0 = Not at all … 100 = Extremely"
+  }
+ },
+ {
+  "item": "concern_3",
+  "outcome": "concern_mean",
+  "question": "Relative to other issues facing the U.S., how important is climate change?",
+  "scale": "0 = The least important issue … 100 = The most important issue",
+  "survey": {
+   "qualtrics_var": "concern_3_1",
+   "order": 29,
+   "block": "Climate change concern",
+   "intro": "Please indicate your views on the following questions.",
+   "text": "Relative to other issues facing the U.S., how important is climate change?",
+   "scale_text": "0 = The least important issue … 100 = The most important issue"
+  }
+ },
+ {
+  "item": "policy_general",
+  "outcome": "policy_general",
+  "question": "How much do you oppose or support: \"The U.S. government should do more to reduce global warming\"",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_general_1",
+   "order": 36,
+   "block": "Support for climate policies — general",
+   "intro": null,
+   "text": "How much do you oppose or support the following statement? \"The U.S. government should do more to reduce global warming\"",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_1",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Raising taxes on fossil fuels (e.g., gas, oil, coal)",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_1_1",
+   "order": 37,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Raising taxes on fossil fuels (e.g., gas, oil, coal)",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_2",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Expanding infrastructure for public transportation",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_2_1",
+   "order": 38,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Expanding infrastructure for public transportation",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_3",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Increasing the use of sustainable energy such as wind and solar energy",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_3_1",
+   "order": 39,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Increasing the use of sustainable energy such as wind and solar energy",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_4",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Protecting forested and land areas",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_4_1",
+   "order": 40,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Protecting forested and land areas",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_5",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Increasing taxes on carbon-intensive foods (e.g., beef and dairy products)",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_5_1",
+   "order": 41,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Increasing taxes on carbon-intensive foods (e.g., beef and dairy products)",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_6",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Investing more in green jobs and businesses",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_6_1",
+   "order": 42,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Investing more in green jobs and businesses",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "policy_specific_7",
+  "outcome": "policy_specific_mean",
+  "question": "How much do you support or oppose: — Introducing laws to keep waterways and oceans clean",
+  "scale": "0 = Strongly oppose … 100 = Strongly support",
+  "survey": {
+   "qualtrics_var": "policy_specific_7_1",
+   "order": 43,
+   "block": "Support for climate policies — specific",
+   "intro": "How much do you support or oppose the following policies?",
+   "text": "Introducing laws to keep waterways and oceans clean",
+   "scale_text": "0 = Strongly oppose … 100 = Strongly support"
+  }
+ },
+ {
+  "item": "behavior_meat",
+  "outcome": "behavior_mean",
+  "question": "How likely are you to engage in the following in the next 12 months? — Eat less meat",
+  "scale": "0 = Not likely at all … 100 = Extremely likely",
+  "survey": {
+   "qualtrics_var": "individual_meat_1",
+   "order": 30,
+   "block": "Individual-level climate mitigation behavior",
+   "intro": "How likely are you to engage in the following activities in the next twelve months?",
+   "text": "Eat less meat",
+   "scale_text": "0 = Not likely at all … 100 = Extremely likely"
+  }
+ },
+ {
+  "item": "behavior_transport",
+  "outcome": "behavior_mean",
+  "question": "How likely are you to engage in the following in the next 12 months? — Walk, bicycle, carpool, or take public transportation more often instead of driving by yourself",
+  "scale": "0 = Not likely at all … 100 = Extremely likely",
+  "survey": {
+   "qualtrics_var": "individual_transport_1",
+   "order": 31,
+   "block": "Individual-level climate mitigation behavior",
+   "intro": "How likely are you to engage in the following activities in the next twelve months?",
+   "text": "Walk, bicycle, carpool, or take public transportation more often instead of driving by yourself",
+   "scale_text": "0 = Not likely at all … 100 = Extremely likely"
+  }
+ },
+ {
+  "item": "behavior_solar",
+  "outcome": "behavior_mean",
+  "question": "How likely are you to engage in the following in the next 12 months? — Install a solar panel",
+  "scale": "0 = Not likely at all … 100 = Extremely likely",
+  "survey": {
+   "qualtrics_var": "individual_solar_1",
+   "order": 32,
+   "block": "Individual-level climate mitigation behavior",
+   "intro": "How likely are you to engage in the following activities in the next twelve months?",
+   "text": "Install a solar panel",
+   "scale_text": "0 = Not likely at all … 100 = Extremely likely"
+  }
+ },
+ {
+  "item": "behavior_fly",
+  "outcome": "behavior_mean",
+  "question": "How likely are you to engage in the following in the next 12 months? — Go on less personal (non-business) air travel",
+  "scale": "0 = Not likely at all … 100 = Extremely likely",
+  "survey": {
+   "qualtrics_var": "individual_fly_1",
+   "order": 33,
+   "block": "Individual-level climate mitigation behavior",
+   "intro": "How likely are you to engage in the following activities in the next twelve months?",
+   "text": "Go on less personal (non-business) air travel",
+   "scale_text": "0 = Not likely at all … 100 = Extremely likely"
+  }
+ },
+ {
+  "item": "behavior_talk",
+  "outcome": "behavior_mean",
+  "question": "How likely are you to engage in the following in the next 12 months? — Talk to friends and family about the importance of climate change",
+  "scale": "0 = Not likely at all … 100 = Extremely likely",
+  "survey": {
+   "qualtrics_var": "individual_talk_1",
+   "order": 34,
+   "block": "Individual-level climate mitigation behavior",
+   "intro": "How likely are you to engage in the following activities in the next twelve months?",
+   "text": "Talk to friends and family about the importance of climate change",
+   "scale_text": "0 = Not likely at all … 100 = Extremely likely"
+  }
+ },
+ {
+  "item": "behavior_donate",
+  "outcome": "behavior_mean",
+  "question": "How likely are you to engage in the following in the next 12 months? — Donate to an environmental NGO",
+  "scale": "0 = Not likely at all … 100 = Extremely likely",
+  "survey": {
+   "qualtrics_var": "individual_donate_1",
+   "order": 35,
+   "block": "Individual-level climate mitigation behavior",
+   "intro": "How likely are you to engage in the following activities in the next twelve months?",
+   "text": "Donate to an environmental NGO",
+   "scale_text": "0 = Not likely at all … 100 = Extremely likely"
+  }
+ },
+ {
+  "item": "donation_ams",
+  "outcome": "donation_ams",
+  "question": "Of the $10 bonus, how much would you like to donate to the American Meteorological Society (AMS)?",
+  "scale": "$0–$10 in whole-dollar choices ($1 increments; integers only). All 0–100 slider items are also integers.",
+  "survey": {
+   "qualtrics_var": "donation",
+   "order": 24,
+   "block": "Donation behavior",
+   "intro": null,
+   "text": "Of the $10 bonus, how much would you like to donate to the American Meteorological Society (AMS)?",
+   "scale_text": "$0 to $10, in whole dollars"
+  }
+ },
+ {
+  "item": "newsletter_signup",
+  "outcome": "newsletter_signup",
+  "question": "Did you subscribe to the \"Talking Climate\" newsletter on the previous page? (recoded 1/0 in cleaning)",
+  "scale": "1 = subscribed, 0 = did not subscribe (after an offer page)",
+  "survey": {
+   "qualtrics_var": "newsletter",
+   "order": 25,
+   "block": "Subscription to climate science newsletter",
+   "intro": null,
+   "text": "Did you subscribe to the \"Talking Climate\" newsletter on the previous page?",
+   "scale_text": "1 = Yes, 0 = No",
+   "preface": "Learn more about climate science\n\nIf you’d like to learn more about climate science and solutions, you can\nsubscribe to the newsletter by climate scientist Katharine Hayhoe. Her\nnewsletter \"Talking Climate\" provides short, accessible updates on climate\nscience and climate solutions for a general audience.\n\nSigning up takes less than a minute. Please select the free subscription\noption — there is no need to choose a paid version.\n\nThe link below will open the newsletter in a new tab. You can switch back\nto the current tab and continue the survey right away.\n\n[Link: Open Talking Climate newsletter]\n\nNote: Subscribing to this newsletter is optional."
+  }
+ }
+]

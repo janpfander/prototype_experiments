@@ -1,0 +1,50 @@
+# Experiment 1: forecast prototype vs persona prototype, with the factors effect information,
+# model and reasoning (forecasts only). Call structure, number of answers and model ensembles
+# are left to a second experiment.
+# One file defines every setting.
+
+study: megastudy
+seed: 20261202
+store: results          # runs/<study>/<store>.sqlite; test runs use their own (e.g. --store test1)
+
+# Model aliases. The alias is what goes into every request (and its cache key); the cluster
+# config cluster/models.json maps it to the Hugging Face id, pinned revision and engine settings.
+models:
+  - {alias: deepseek-v4-flash, runs: 1, group: large}     # one run per model; repeated runs: experiment 2
+  - {alias: minimax-m3, runs: 1, group: large}
+  - {alias: inkling, runs: 1, group: large}         # Thinking Machines Inkling (975B / 41B active), released 2026-07-15
+  - {alias: qwen3.8-27b, runs: 1, group: small}
+  - {alias: gemma4-26b-a4b, runs: 1, group: small}
+
+# Generation factors. Every combination is a setting; each setting runs on every model and run.
+#   variant:   the two prototypes: forecast_direct (one intervention, all 13 outcomes per call) and
+#              persona_demo. forecast_outcome (all interventions, one outcome) is experiment 2.
+#   context:   effect information: none | general (purpose + general effect-size text) |
+#              outcome_specific (purpose + the same text with one sentence on outcome types)
+#   reasoning: "off" | "on" (forecast prototype only; level per model in cluster/models.json)
+factors:
+  variant: [forecast_direct, persona_demo]
+  context: [none, general, outcome_specific]
+  reasoning: ["off", "on"]
+
+# Settings not run: the persona prototype runs with reasoning off only.
+exclude:
+  - {approach: persona, reasoning: "on"}
+
+settings:
+  answers_per_prompt: 120        # forecasts: answers per question (draws 0..119, seeds seed+0..119), combined by the median; all 120 for the secondary analysis of answer noise
+  main_answers: 12               # the main prediction combines only the first 12 of them (seeds seed+0..11, the same calls as a 12-answer run)
+  personas_per_condition: 1000   # test runs override with --personas
+  same_personas_all_conditions: false  # new people for every condition
+  temperature: 1.0
+  max_tokens:                    # answer budget per call (reasoning off)
+    forecast_direct: 4000        # raised from 1500 after a technical test run: without reasoning, a model sometimes argues in prose first and was cut off
+    forecast_outcome: 4000       # 16 numbers; as forecast_direct
+    persona_demo: 1500           # technical test runs: no persona answer cut off
+  reasoning_tokens: 32000        # added to max_tokens when reasoning is on; raised from 16000 after a technical test run (reasoning cut off)
+  aggregate: median              # forecasts: combining the answers per question (the most common choice among the submissions)
+
+export:
+  team_prefix: fd                # team_id in files = fd-<setting code>-<model>-run<r>
+  tier: 3                        # submission tier of the template (every job)
+  tier1_personas: true           # persona jobs also as Tier 1 (one row per synthetic respondent, as the persona submissions), built with the template's clean_submission()
