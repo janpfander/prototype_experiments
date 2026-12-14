@@ -5,7 +5,7 @@
 ## Defaults: data/run, data/human/human_inputs.rds, results.
 ## Run from the root of the repository. Single core, a few minutes.
 ##
-## run_dir       the folder of a run with `long_files/` (README of the run)
+## run_dir       the folder of a run with `for_analysis/` (README of the run)
 ## human_inputs  the file written by R/00_export_human_inputs.R
 ## out_dir       tables and the figure of the results
 ##
@@ -52,6 +52,15 @@ failed_jobs <- check$jobs$job[check$jobs$failed_recomputed]
 write_csv(check$jobs, file.path(out_dir, "run_check_jobs.csv"))
 write_csv(check$by_setting, file.path(out_dir, "run_check_settings.csv"))
 
+# Answers with reasoning in the model's tags or with text around the JSON,
+# which measure visible reasoning where reasoning is off (section 6 of the
+# preregistration)
+has_text_columns <- all(map_lgl(run[c("forecast_answers", "persona_answers")], \(d) all(reasoning_columns %in% names(d))))
+if (has_text_columns) {
+  text_around <- text_around_answer(run)
+  write_csv(text_around, file.path(out_dir, "run_check_text_around_answer.csv"))
+}
+
 # ---------------------------------------------------------------------------
 # 2. Prediction sets
 # ---------------------------------------------------------------------------
@@ -68,15 +77,29 @@ predictions <- cbind(
   as_sets(map(answers, forecast_prediction, g = g, k = n_answers_main), "main"),
   as_sets(map(persons, persona_prediction, g = g), "main"),
   as_sets(map(answers, forecast_prediction, g = g, k = n_answers_stored), "all_answers"))
-stopifnot(!anyNA(predictions))
+
+# A failed job can lack a prediction (no valid answer for an intervention, or
+# no person in a condition). Its sets are taken out here. Its model is left
+# out of every comparison that uses the setting (section 6).
+set_job <- function(set) str_remove(set, "\\|[^|]*$")
+incomplete <- unique(set_job(colnames(predictions)[colSums(is.na(predictions)) > 0]))
+if (!all(incomplete %in% failed_jobs))
+  stop("A job that did not fail lacks predictions: ", paste(setdiff(incomplete, failed_jobs), collapse = ", "), call. = FALSE)
+if (length(incomplete)) {
+  cat("   Failed jobs without a full prediction set, taken out:", paste(incomplete, collapse = ", "), "\n")
+  answers     <- answers[setdiff(names(answers), incomplete)]
+  persons     <- persons[setdiff(names(persons), incomplete)]
+  predictions <- predictions[, !set_job(colnames(predictions)) %in% incomplete, drop = FALSE]
+}
 
 # The prediction sets computed here from the single answers must be those of
-# the pipeline's own file. A job with invalid answers may differ, because
-# here the first 12 valid answers are used.
+# the pipeline's own file, also where an answer is missing: both use the
+# first 12 valid answers in seed order.
 pipeline <- run$predictions |>
   mutate(set = set_id(setting, model, prediction),
          row = match(paste(outcome, condition, sep = "|"), g$key),
-         pp = ate * 100 / g$scale_range[outcome])
+         pp = ate * 100 / g$scale_range[outcome]) |>
+  filter(!job %in% incomplete)
 stopifnot(setequal(unique(pipeline$set), colnames(predictions)))
 agreement <- pipeline |>
   mutate(own = predictions[cbind(row, match(set, colnames(predictions)))]) |>
@@ -86,15 +109,17 @@ differing <- agreement |> filter(max_difference > 1e-6)
 cat("2. Prediction sets:", ncol(predictions), "(main and all answers). Largest difference to the pipeline's file:",
     signif(max(agreement$max_difference), 3), "percentage points\n")
 if (nrow(differing)) { cat("   Sets that differ from the pipeline's file:\n"); print(as.data.frame(differing)) }
-if (any(differing$invalid_after_retries == 0))
-  stop("A prediction set without invalid answers differs from the pipeline's file.", call. = FALSE)
+if (!shuffled && nrow(differing))
+  stop("A prediction set differs from the pipeline's file. Nothing is scored.", call. = FALSE)
 write_csv(agreement, file.path(out_dir, "run_check_predictions.csv"))
 
-answers_used <- imap_dfr(answers, \(a, job) tibble(
-  job = job, intervention = g$interventions,
-  valid_answers = map_int(g$rows_of_intervention, \(rows) length(valid_answers(a, rows))),
-  differs_from_in_main = map_lgl(g$rows_of_intervention, \(rows) !identical(head(valid_answers(a, rows), n_answers_main), 1:n_answers_main))))
+# The answers behind the main predictions must be those the pipeline marks
+# with `in_main`.
+answers_used <- main_answers_check(run$forecast_answers, answers, g)
 write_csv(answers_used, file.path(out_dir, "run_check_answers_used.csv"))
+cat("   Interventions whose 12 answers are not those marked `in_main`:", sum(!answers_used$same_as_in_main), "of", nrow(answers_used), "\n")
+if (!shuffled && !all(answers_used$same_as_in_main))
+  stop("The answers behind a main prediction are not those marked `in_main`. Nothing is scored.", call. = FALSE)
 
 # ---------------------------------------------------------------------------
 # 3. and 5. Scores, and their spread over the redrawn human participants
@@ -335,6 +360,13 @@ ggsave(file.path(out_dir, "figure_q3_by_model.png"), figure, width = 9, height =
 
 cat("\nRetries and invalid answers per setting\n")
 print(as.data.frame(check$by_setting))
+if (has_text_columns) {
+  cat("\nShares of answers with reasoning in the model's tags, with text before and with text after the JSON, per setting and model\n")
+  text_around |> pivot_longer(starts_with("share_"), names_to = "measure", names_prefix = "share_", values_to = "share") |>
+    select(measure, setting, model, share) |>
+    pivot_wider(names_from = model, values_from = share) |>
+    mutate(across(where(is.double), \(x) round(x, 4))) |> as.data.frame() |> print()
+}
 cat("\nComparisons (difference for correlations, ratio for the error, 95% interval from the human participants)\n")
 comparison_table |>
   select(question, comparison, metric, estimate, lo, hi, simulation_lo, simulation_hi, n_models, models_same_sign) |>

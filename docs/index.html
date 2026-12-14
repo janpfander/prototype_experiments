@@ -2190,7 +2190,7 @@ vertical-align: -.125em;
   <li><a href="#uncertainty-and-how-we-read-a-result" id="toc-uncertainty-and-how-we-read-a-result" class="nav-link" data-scroll-target="#uncertainty-and-how-we-read-a-result">5.4 Uncertainty and how we read a result</a></li>
   <li><a href="#detect" id="toc-detect" class="nav-link" data-scroll-target="#detect">5.5 Power</a></li>
   </ul></li>
-  <li><a href="#rules-and-limits" id="toc-rules-and-limits" class="nav-link" data-scroll-target="#rules-and-limits">6. Rules and limits</a></li>
+  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">6. Rules and limits</a></li>
   <li><a href="#a-second-experiment" id="toc-a-second-experiment" class="nav-link" data-scroll-target="#a-second-experiment">7. A second experiment</a></li>
   <li><a href="#data-code-and-software" id="toc-data-code-and-software" class="nav-link" data-scroll-target="#data-code-and-software">8. Data, code and software</a></li>
   <li><a href="#appendix-a" id="toc-appendix-a" class="nav-link" data-scroll-target="#appendix-a">Appendix A: all choices of the teams</a></li>
@@ -2456,7 +2456,7 @@ vertical-align: -.125em;
 <tr class="even">
 <td>4</td>
 <td>Persons</td>
-<td>1,000 per condition, drawn independently in each condition, with replacement, from 2,786 respondents weighted to the megastudy’s quotas. The same draws in every setting and model</td>
+<td>1,000 per condition, drawn independently in each condition, with replacement, from 2,796 respondents weighted to the megastudy’s quotas. The same draws in every setting and model</td>
 <td>separate persons in each condition 21 (10)</td>
 <td></td>
 </tr>
@@ -2476,7 +2476,8 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p><strong>The text on extreme weather.</strong> One intervention text has a version for each participant’s state. A simulated person’s state is drawn within the respondent’s census region, weighted by the state’s 2024 population, and the person reads the version for that state. The forecast prompt shows all four versions.</p>
+<p><strong>The text on extreme weather.</strong> One intervention text has a version for each participant’s state. A simulated person’s state is drawn within the respondent’s census region, weighted by the state’s 2024 population, and the person reads the version for that state. The forecast prompt shows all four versions with the rule that assigned them.</p>
+<p><strong>Form of the prompts.</strong> The persona prompt gives the role and the rules for answering in a system message. The forecast prompt is one user message. A simulated person in the control condition reads one of the three control texts, assigned in turn (334, 333 and 333 persons).</p>
 <p><strong>What differs between the prototypes besides the defining feature.</strong> Three fixed features differ, because the most common choice differs between the kinds. The forecast prototype is told about the study and its sample, and the persona prototype is not. The model is addressed as a forecaster, or as the person who answers. And one predicted effect rests on 12 answers to the same prompt, or on one answer from each of 1,000 persons per condition. Q1 compares the two kinds as the teams typically built them. It cannot say which of these differences carries a difference in scores.</p>
 </section>
 <section id="the-three-factors" class="level1">
@@ -2583,7 +2584,7 @@ vertical-align: -.125em;
 </table>
 <ul>
 <li><strong>Source.</strong> The sentences come from the prompts of three teams (team_32, team_16, team_3), deposited before the human results were public. Instructions were changed into statements, so that the same text fits both prototypes. The half-sentence on shorter scales is ours, because several outcomes are not on a scale from 0 to 100.</li>
-<li><strong>Place.</strong> In the forecast prompt the text follows the description of the study. In the persona prompt it stands before the description of the person, and simulated persons in the control condition receive it too.</li>
+<li><strong>Place.</strong> In the forecast prompt the text follows the description of the study. In the persona prompt it stands before the description of the person, and simulated persons in the control condition receive it too. The heading above the text is “BACKGROUND INFORMATION” in the forecast prompt and “BACKGROUND THE RESPONDENT KNOWS” in the persona prompt.</li>
 <li><strong>The aim.</strong> The two informed levels state the aim of the interventions. In the benchmark the aim came mostly together with effect information: 12 of the 24 forecasts with effect information stated it, and 1 of the 7 without. The step from “none” to “general” therefore adds the aim and the size together.</li>
 <li><strong>Equal text, perhaps unequal use.</strong> A forecaster can apply a stated size directly to the number it returns. A simulated person answers single items as one person. In the benchmark, 3 of 35 persona submissions had effect information in the prompt, and 7 brought it in through their code. For the persona prototype, Q2 therefore tests a form that persona teams rarely used. The elements of effect information that the teams used are in <a href="#appendix-b">Appendix B</a>.</li>
 </ul>
@@ -2627,11 +2628,54 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
+<p>Inkling and DeepSeek V4 Flash run from weights of reduced precision (Inkling in its NVFP4 export, DeepSeek V4 Flash in FP4 and FP8), the other three in BF16, as listed in <code>pipeline/cluster/models.json</code>. The temperature is 1.0 for every model. The other sampling settings, such as top-p and top-k, are the values that each model’s repository recommends. They differ between the models and are the same for both prototypes.</p>
 <p>Of the 30 forecasting submissions with a known capability score, 23 ran on a more capable model than any of the five.</p>
 </section>
 <section id="reasoning" class="level2">
 <h2 class="anchored" data-anchor-id="reasoning">4.3 Reasoning</h2>
-<p>The forecast prototype runs with reasoning off and with reasoning on, at each model’s default level. The persona prototype runs with reasoning off. The main comparison uses reasoning off for both, so that reasoning is equal. The forecast prototype with reasoning on is the forecast prototype in the form that most forecast teams used.</p>
+<p>The forecast prototype runs with reasoning off and with reasoning on. The persona prototype runs with reasoning off. How reasoning is switched on differs between the models, and for three of the five it is the model’s default. The settings are in <code>pipeline/cluster/models.json</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Reasoning on</th>
+<th>Default of the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DeepSeek V4 Flash</td>
+<td>on, effort “low”</td>
+<td>“low” in the model’s repository (“high” in vLLM if no effort is given)</td>
+</tr>
+<tr class="even">
+<td>MiniMax M3</td>
+<td>on in every answer</td>
+<td>the model decides for each answer</td>
+</tr>
+<tr class="odd">
+<td>Inkling</td>
+<td>on, no level given</td>
+<td>effort 0.9, which is used</td>
+</tr>
+<tr class="even">
+<td>Qwen3.8 27B</td>
+<td>on, no level given</td>
+<td>effort “xhigh”, which is used</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 26B-A4B</td>
+<td>on</td>
+<td>a switch without levels, off unless switched on</td>
+</tr>
+</tbody>
+</table>
+<p>The main comparison uses reasoning off for both, so that reasoning is equal. The forecast prototype with reasoning on is the forecast prototype in the form that most forecast teams used.</p>
 </section>
 <section id="runs" class="level2">
 <h2 class="anchored" data-anchor-id="runs">4.4 Runs</h2>
@@ -2661,8 +2705,8 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p>This gives 62,520 calls per model and 312,600 for the five models. Every single answer is stored.</p>
-<p>Each forecast is asked 120 times, ten times the 12 answers behind a main prediction. The main analyses use the first 12 valid answers in the order of their preset seeds. All 120 are used for Q5 only.</p>
+<p>This gives 62,520 calls per model and 312,600 for the five models. Every answer is stored. The files for the analysis hold the accepted answer of every call, and the store of the pipeline holds every attempt.</p>
+<p>Each forecast is asked 120 times, ten times the 12 answers behind a main prediction. The answers are numbered 0 to 119 in the order of their preset seeds. The main analyses use the first 12 valid answers in this order. A valid retry of an invalid answer takes the place of that answer (<a href="#rules">section 6</a>). If an answer is still invalid after 3 retries, the next answer in the order takes its place, so a main prediction always rests on 12 answers. One answer holds the 13 effects of an intervention and is valid or invalid as a whole, so the same 12 answers stand behind all 13 effects of an intervention. All 120 are used for Q5 only.</p>
 <p>Answer budgets: forecasts 4,000 tokens without reasoning and 36,000 with reasoning, personas 1,500. Retries of invalid answers come on top.</p>
 </section>
 </section>
@@ -2720,7 +2764,7 @@ vertical-align: -.125em;
 <ul>
 <li><em>Forecast prototype.</em> The scores with the median of 1, 2, 4 and more answers, up to all 120. The score at a given number is the average over 1,000 random draws of that many answers from the 120. The curve shows how much the noise of single answers lowers the scores, what further answers add, and whether 12 answers represent the forecast prototype fairly.</li>
 <li><em>Persona prototype.</em> The scores with 25, 50 and more persons per condition, up to all 1,000. The score at a given number is the average over 1,000 random draws of that many persons from the 1,000, the same draws in every setting and model. The curve ends at the score with the noise of the persons removed (<a href="#appendix-c">Appendix C</a>), which stands for a prediction from infinitely many persons.</li>
-<li>Each curve is reported for every setting, for each model and as the mean of the models, on both measures. The main results are not points of these curves: they use the first 12 answers, which is one draw of 12, and the curve at 12 is the average over 1,000 draws.</li>
+<li>Each curve is reported for every setting, for each model and as the mean of the models, on both measures. The main results are not points of these curves: they use the first 12 valid answers, which is one draw of 12, and the curve at 12 is the average over 1,000 draws.</li>
 <li>We also report the scores of the forecast prototype with all 120 answers beside the main scores with 12, and Q1 with the forecast prototype at 120 answers.</li>
 </ul></li>
 </ul>
@@ -2752,13 +2796,15 @@ vertical-align: -.125em;
 <p><strong>Noise of the simulated persons.</strong> With 1,000 separate persons per condition, one predicted effect of the persona prototype has a standard error of about 1.1 percentage points, as large as the observed effects. A persona prototype that was right on average would still have an error of about 1.5, above the 1.40 of predicting zero. The main results use the predictions as the pipeline produces them, because that is what a user of such a pipeline gets. As a secondary result we report every persona score with this noise removed (<a href="#appendix-c">Appendix C</a>).</p>
 </section>
 </section>
-<section id="rules-and-limits" class="level1">
+<section id="rules" class="level1">
 <h1>6. Rules and limits</h1>
 <ul>
 <li><strong>Everything is fixed before the first run.</strong> We already know the human results. The prompts, the models and their settings, the persons and the analysis code are therefore deposited before the first call.</li>
-<li><strong>Invalid answers.</strong> An answer is invalid if it was cut off at the token limit, holds no readable JSON, lacks an expected number, or has a value outside its range: for a simulated person the item’s scale, for a forecast an effect larger than the width of the outcome’s scale. An invalid answer is requested again with a new, preset seed, up to 3 times, and the first valid answer is used. A setting with more than 5% invalid answers after that is reported as failed, and its model is left out of Q1 and Q2, and of every other comparison that uses the setting. The number of answers that needed a retry is reported per setting.</li>
+<li><strong>Invalid answers.</strong> An answer is invalid if it was cut off at the token limit, holds no readable JSON, lacks an expected number, or has a value outside its range: for a simulated person the item’s scale, for a forecast an effect larger than the width of the outcome’s scale. For a simulated person, a value that is not a whole number is invalid too, because every answer option of the survey is a whole number. An invalid answer is requested again with a new, preset seed, up to 3 times, and the first valid answer is used. A setting with more than 5% invalid answers after that is reported as failed, and its model is left out of Q1 and Q2, and of every other comparison that uses the setting. The number of answers that needed a retry is reported per setting.</li>
 <li><strong>Every run is reported.</strong> No run is repeated after it has been scored. Changes after registration are listed with their reasons.</li>
-<li><strong>Limits.</strong> On the correlation the experiment has low power (<a href="#detect">section 5.5</a>). The results hold for two prototypes with one prompt each, five open models that are less capable than the models of most forecasting submissions, and one megastudy of small effects on attitudes. They do not show which kind of pipeline is better in general. With reasoning off, models sometimes wrote visible reasoning before the answer (about 1% of the forecast answers of one model in the test runs), so reasoning on against off is not a clean contrast. We report the share of such answers per setting.</li>
+<li><strong>Limits.</strong> On the correlation the experiment has low power (<a href="#detect">section 5.5</a>). The results hold for two prototypes with one prompt each, five open models that are less capable than the models of most forecasting submissions, and one megastudy of small effects on attitudes. They do not show which kind of pipeline is better in general. With reasoning off, models sometimes wrote visible reasoning or other text around the answer (in a test run, one model wrote text before the answer in about 12% of its forecast calls with reasoning off, often long passages, and the other models in almost none), so reasoning on against off is not a clean contrast. Per setting and model we report three shares of the accepted answers: with reasoning in the model’s reasoning tags, with text before the answer, and with text after it. Text before or after the answer can also be a short remark. We also report the pipeline’s counts over all attempts, retries included.</li>
+<li><strong>Interventions with questions.</strong> Three interventions (Funding, High public trust, Consensus) ask the participants questions during the text and then give feedback. Both prototypes get each of them as one text as it stands in the survey, with the survey’s notes on the questions, the correct answers and the feedback. A simulated person does not answer the questions before seeing the feedback.</li>
+<li><strong>The pool of persons.</strong> Ages are ages in 2026, computed from the birth cohort in the General Social Survey, so no person is 18 or 19. The weighting gives the respondents aged 20 to 29 the weight of the megastudy’s group of 18 to 29. The General Social Survey has no separate category for a doctorate, so no person has one. Three of its income brackets straddle a threshold of the megastudy’s brackets and are split at random.</li>
 </ul>
 </section>
 <section id="a-second-experiment" class="level1">
@@ -2772,8 +2818,52 @@ vertical-align: -.125em;
 <li><strong>Human data.</strong> The analysis reads the 208 observed effects and the 2,000 redraws of the participants from one file, which <code>R/00_export_human_inputs.R</code> exports from the stored results of the benchmark. The megastudy is unpublished, so the file is not part of the repository. Its SHA-256 checksum is in <code>data_checksums.txt</code>, which fixes the file at registration.</li>
 <li><strong>Scoring.</strong> The scores and the main intervals follow the code of the benchmark (<code>analysis/participant_bootstrap.R</code>, commit 3701981 of the benchmark’s repository). <code>tests/01_check_scoring_against_benchmark.R</code> checks that the code here reproduces the stored scores and intervals of the 66 submissions.</li>
 <li><strong>Software.</strong> R 4.4.1. The versions of the packages are in <code>software_versions.txt</code>.</li>
-<li><strong>Simulation pipeline.</strong> [To be added before registration: the prompts, the drawn persons, the ids and revisions of the five models, the version of vLLM, and the commits of the pipeline.]</li>
+<li><strong>Simulation pipeline.</strong> The folder <code>pipeline/</code> of this repository, as it is in the registered release. It holds the prompts (<code>prompts/spec.yaml</code>, with examples as the models get them in <code>prompts/rendered/</code>), the texts of the study (<code>materials/megastudy/</code>), the design with its seeds and answer budgets (<code>design.yaml</code>) and the code. <code>pipeline/SHA256SUMS</code> lists the checksum of every file.</li>
+<li><strong>Persons.</strong> The pool of 2,796 respondents is <code>pipeline/data/persona_pool.csv</code> (SHA-256 <code>fe889a79a4087156224d012852a69892855ad2f4e135680a086dfd1e3f18e799</code>). The 17,000 drawn persons are <code>pipeline/data/drawn_persons_run1.csv</code> (SHA-256 <code>06a75dfe8822439369034a55291d42718af54c03f5db4558d77b3d1607a3f8f9</code>).</li>
+<li><strong>Data of the General Social Survey.</strong> The two files of the persons hold answers of respondents of the General Social Survey 2024. These data remain under the terms of the General Social Survey. Citation: Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and Morgan, Stephen L. General Social Survey 1972-2024. [Machine-readable data file]. Principal Investigator, Michael Davern; Co-Principal Investigators, Rene Bautista, Jeremy Freese, Pamela Herd, and Stephen L. Morgan. NORC ed. Chicago, 2026. 1 datafile and 1 codebook (2024 Release 3a).</li>
+<li><strong>Models.</strong> The models run with vLLM 0.35.0, each at one revision of its repository on Hugging Face. The settings of every model are in <code>pipeline/cluster/models.json</code>.</li>
 </ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Repository on Hugging Face</th>
+<th>Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DeepSeek V4 Flash</td>
+<td><code>deepseek-ai/DeepSeek-V4-Flash-0731</code></td>
+<td><code>7872f01b1d1fe23eabc4c98b48bffcef5a386062</code></td>
+</tr>
+<tr class="even">
+<td>MiniMax M3</td>
+<td><code>MiniMaxAI/MiniMax-M3</code></td>
+<td><code>f0e1c1e04d40177e4673a22097036854f536e9c0</code></td>
+</tr>
+<tr class="odd">
+<td>Inkling</td>
+<td><code>thinkingmachines/Inkling-NVFP4</code></td>
+<td><code>42a75a99a40eb2ba1e0717db6357a0bf15205044</code></td>
+</tr>
+<tr class="even">
+<td>Qwen3.8 27B</td>
+<td><code>Qwen/Qwen3.8-27B</code></td>
+<td><code>1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0</code></td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 26B-A4B</td>
+<td><code>google/gemma-4-26B-A4B-it</code></td>
+<td><code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="appendix-a" class="level1">
 <h1>Appendix A: all choices of the teams</h1>

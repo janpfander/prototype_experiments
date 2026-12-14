@@ -50,11 +50,11 @@ forecast_answers <- jobs |> filter(approach == "forecast") |> select(all_of(fact
   mutate(answers = map2(setting, model, \(s, m) {
     grid |> mutate(mean = expected[[job_id(s, m)]]) |>
       expand_grid(draw = 0:(n_answers_stored - 1)) |>
-      mutate(in_main = draw < n_answers_main, attempt = 0L,
+      mutate(in_main = draw < n_answers_main, attempt = 0L, chars_before_json = 0L, chars_after_json = 0L, reasoning_chars = 0L,
              # one call gives the 13 effects of an intervention and shares part of its noise
              answer = round((mean + rnorm(n(), 0, 2) + rnorm(16 * n_answers_stored, 0, 1.5)[as.integer(interaction(condition, draw))]) *
                               scale_range[outcome] / 100, 3)) |>
-      select(condition, outcome, draw, in_main, attempt, answer)
+      select(condition, outcome, draw, in_main, attempt, chars_before_json, chars_after_json, reasoning_chars, answer)
   })) |> unnest(answers)
 
 # Persons answer 44 items. Every outcome has a level per person, its items
@@ -83,7 +83,7 @@ persona_answers <- jobs |> filter(approach == "persona") |> select(all_of(factor
       if (outcome == "newsletter_signup") return(matrix(as.numeric(runif(nrow(people)) < x / 100), ncol = 1, dimnames = list(NULL, names)))
       matrix(pmin(pmax(round(x), 0), 100), ncol = length(names), dimnames = list(NULL, names))
     })
-    bind_cols(people, as_tibble(do.call(cbind, unname(answer))), attempt = 0L)
+    bind_cols(people, as_tibble(do.call(cbind, unname(answer))), attempt = 0L, chars_before_json = 0L, chars_after_json = 0L, reasoning_chars = 0L)
   })) |> unnest(answers)
 
 # the pipeline's own predictions, in the outcome's units

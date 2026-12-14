@@ -76,7 +76,9 @@ side_settings <- function(side) str_remove(side, ":.*")
 # ---------------------------------------------------------------------------
 
 read_run <- function(run_dir) {
-  long <- function(name) file.path(run_dir, "long_files", name)
+  # the pipeline writes `for_analysis/`, its earlier test exports `long_files/`
+  folder <- intersect(c("for_analysis", "long_files"), list.files(run_dir))[1]
+  long <- function(name) file.path(run_dir, folder, name)
   factor_cols <- cols(setting = "c", approach = "c", call_structure = "c", effect_info = "c",
                       reasoning = "c", model = "c", model_size = "c", run = "i", .default = col_guess())
   list(
@@ -86,6 +88,20 @@ read_run <- function(run_dir) {
     persona_answers  = read_csv(long("persona_answers.csv.gz"), col_types = factor_cols, guess_max = 1e5)
   ) |>
     map(\(d) mutate(d, job = job_id(setting, model), .before = 1))
+}
+
+# Shares of the answers of a job with reasoning in the model's reasoning tags
+# and with text before or after the JSON. With reasoning off these measure
+# visible reasoning (text around the JSON can also be a short remark). One
+# forecast call has 13 rows with the same values, so the share of rows is the
+# share of calls.
+reasoning_columns <- c("reasoning_chars", "chars_before_json", "chars_after_json")
+text_around_answer <- function(run) {
+  bind_rows(forecast = run$forecast_answers, persona = run$persona_answers, .id = "approach") |>
+    summarise(share_reasoning_tags = mean(reasoning_chars > 0),
+              share_text_before = mean(chars_before_json > 0),
+              share_text_after = mean(chars_after_json > 0),
+              .by = c(job, approach, setting, model))
 }
 
 # Step 1 of the analysis: is the run complete, and which jobs failed?
@@ -119,14 +135,22 @@ check_run <- function(run, persons = n_persons, answers = n_answers_stored) {
 
   expect(all(jobs$failed == jobs$failed_recomputed),
          paste("the flag `failed` differs from the 5% rule in:", paste(jobs$job[jobs$failed != jobs$failed_recomputed], collapse = ", ")))
+  # a job without any valid answer is in jobs.csv only
+  jobs <- jobs |> mutate(answers = coalesce(answers, 0), retried = coalesce(retried, 0))
   expect(all(jobs$answers == jobs$planned - jobs$invalid_after_retries, na.rm = FALSE),
          paste("stored answers differ from planned answers minus invalid ones in:",
                paste(jobs$job[!(jobs$answers %in% (jobs$planned - jobs$invalid_after_retries))], collapse = ", ")))
   expect(all(jobs$retried == jobs$valid_after_retry, na.rm = FALSE),
          "answers with attempt > 0 differ from `valid_after_retry`")
-  expect(all(jobs$rows_main == 208, na.rm = FALSE), "a job lacks its 208 main predictions")
-  expect(all(jobs$rows_all_answers[jobs$approach == "forecast"] == 208, na.rm = FALSE),
-         "a forecast job lacks its 208 predictions from all answers")
+  # A failed job may lack predictions (no valid answer for an intervention or
+  # a condition). Its model is left out of the comparisons anyway.
+  complete <- !jobs$failed_recomputed
+  expect(all(jobs$rows_main[complete] == 208, na.rm = FALSE), "a job that did not fail lacks its 208 main predictions")
+  expect(all(jobs$rows_all_answers[complete & jobs$approach == "forecast"] == 208, na.rm = FALSE),
+         "a forecast job that did not fail lacks its 208 predictions from all answers")
+
+  expect(all(reasoning_columns %in% names(run$forecast_answers)) && all(reasoning_columns %in% names(run$persona_answers)),
+         "an answer file lacks `reasoning_chars`, `chars_before_json` or `chars_after_json`, so the shares of answers with visible reasoning cannot be reported")
 
   # the same persons in every persona job
   persons_tab <- run$persona_answers |> distinct(condition, persona_id, gss_id, state)
@@ -182,7 +206,7 @@ make_grid <- function(human) {
 # Step 2: prediction sets, in percentage points of scale range
 # ---------------------------------------------------------------------------
 
-# Forecast answers of every job as a matrix, 208 effects x 100 answers in seed
+# Forecast answers of every job as a matrix, 208 effects x 120 answers in seed
 # order. An answer that is not in the file (invalid after all retries) is NA.
 forecast_arrays <- function(forecast_answers, g) {
   forecast_answers |>
@@ -205,12 +229,36 @@ valid_answers <- function(a, rows) {
   which(seen > 0)
 }
 
+# The answers behind a prediction from `k` answers: the first `k` valid
+# answers in seed order. A valid retry stands in the place of its answer. An
+# answer that is invalid after all retries is missing, and the next answer
+# takes its place. For k = 12 these are the answers the pipeline marks with
+# `in_main`, which `main_answers_check()` verifies.
+answer_columns <- function(a, rows, k) head(valid_answers(a, rows), k)
+
+# Per job and intervention: how many answers are valid, how many stand behind
+# the main prediction, and whether these are the answers marked `in_main`.
+main_answers_check <- function(forecast_answers, answers, g, k = n_answers_main) {
+  marked <- forecast_answers |> filter(in_main) |>
+    summarise(draws = list(sort(unique(draw))), same_for_all_outcomes = n() == 13 * n_distinct(draw),
+              .by = c(job, condition))
+  imap_dfr(answers, \(a, job) tibble(
+    job = job, intervention = g$interventions,
+    valid_answers = map_int(g$rows_of_intervention, \(rows) length(valid_answers(a, rows))),
+    used = map(g$rows_of_intervention, \(rows) answer_columns(a, rows, k) - 1L))) |>
+    left_join(marked, by = c("job", "intervention" = "condition")) |>
+    mutate(answers_in_main = lengths(used),
+           same_as_in_main = map2_lgl(used, draws, \(x, y) identical(as.integer(x), as.integer(y))) &
+             coalesce(same_for_all_outcomes, FALSE)) |>
+    select(job, intervention, valid_answers, answers_in_main, same_as_in_main)
+}
+
 # Predicted effects of a forecast job: the median of the first `k` valid
 # answers in seed order
 forecast_prediction <- function(a, g, k = n_answers_main) {
   out <- numeric(208)
   for (rows in g$rows_of_intervention) {
-    use <- head(valid_answers(a, rows), k)
+    use <- answer_columns(a, rows, k)
     out[rows] <- matrixStats::rowMedians(a[rows, use, drop = FALSE])
   }
   out
@@ -334,7 +382,7 @@ contrast <- function(scores, a, b, in_models, ratio) {
 redraw_forecast <- function(a, g, k = n_answers_main, n = n_redraws) {
   out <- matrix(NA_real_, n, 208)
   for (rows in g$rows_of_intervention) {
-    use <- head(valid_answers(a, rows), k)
+    use <- answer_columns(a, rows, k)
     idx <- matrix(use[sample.int(length(use), n * length(use), replace = TRUE)], nrow = n)
     for (r in rows) out[, r] <- matrixStats::rowMedians(matrix(a[r, idx], nrow = n))
   }

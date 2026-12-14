@@ -13,9 +13,12 @@ Experimental follow-up to the Silicon Sample Benchmark. A forecast prototype and
 - `R/02_illustration.R`: builds a simulated data set in the format of a run and makes the illustration figures of the preregistration from it. The data are random numbers.
 - `tests/01_check_scoring_against_benchmark.R`: checks that the scoring code reproduces the scores and intervals of the benchmark.
 - `tests/02_smoke_test.R`: runs the analysis on the output of a technical test run of the pipeline, with the human effects put in a random order, so that no test run is scored against the real human results.
+- `pipeline/`: the simulation pipeline with its prompts, the texts of the study, the persons and the settings of the models. Its own `README.md` describes it.
 - `figures/`: Figure 1 with its script, and the illustration figures.
 - `data_checksums.txt`: SHA-256 checksum of the file with the human data that the analysis reads. `software_versions.txt`: R and package versions.
 
 ## Data
+
+The persons of the persona prototype (`pipeline/data/persona_pool.csv`, `pipeline/data/drawn_persons_run1.csv`) are respondents of the General Social Survey 2024. These data remain under the terms of the General Social Survey. Citation: Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and Morgan, Stephen L. General Social Survey 1972-2024. [Machine-readable data file]. Principal Investigator, Michael Davern; Co-Principal Investigators, Rene Bautista, Jeremy Freese, Pamela Herd, and Stephen L. Morgan. NORC ed. Chicago, 2026. 1 datafile and 1 codebook (2024 Release 3a).
 
 The data are not part of this repository: the human effects of the megastudy and the output of the simulation pipeline live in `data/`, which is not tracked. Without them, `R/02_illustration.R` still runs, because it simulates all of its data.

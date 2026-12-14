@@ -43,6 +43,15 @@ copies <- tribble(~from, ~to, ~by,
                   "FDo0", "FDn0", 1, "FDo0", "FDg0", 2, "FDo1", "FDn1", 1, "FDo1", "FDg1", 2,
                   "PDo0", "PDn0", 1, "PDo0", "PDg0", 2)
 fake <- map(run, \(d) bind_rows(d, pmap(copies, \(from, to, by) rotate(d, from, to, by))))
+# The smoke test predates the three columns on visible reasoning. Here one
+# job gets text before the JSON in answers 0 to 9 of every intervention (10 of
+# 100), text after it in answers 0 to 4, and one job gets reasoning in tags in
+# answers 0 to 19.
+fake$forecast_answers <- fake$forecast_answers |>
+  mutate(chars_before_json = if_else(setting == "FDo0" & model == "minimax-m3" & draw < 10, 250L, 0L),
+         chars_after_json = if_else(setting == "FDo0" & model == "minimax-m3" & draw < 5, 40L, 0L),
+         reasoning_chars = if_else(setting == "FDn0" & model == "inkling" & draw < 20, 900L, 0L))
+fake$persona_answers <- fake$persona_answers |> mutate(chars_before_json = 0L, chars_after_json = 0L, reasoning_chars = 0L)
 write_run <- function(x, dir) {
   dir.create(file.path(dir, "long_files"), recursive = TRUE, showWarnings = FALSE)
   write_csv(x$jobs, file.path(dir, "long_files/jobs.csv"))
@@ -54,16 +63,21 @@ write_run(fake, file.path(test_dir, "fake_run"))
 # Invalid answers:
 #  FDo0, inkling     one call lost (answer 3 of one intervention)
 #  FDg1, gemma       answers 0 to 5 of every intervention lost: 96 of 1,600 calls, failed
+#  FDn1, gemma       no valid answer at all: in jobs.csv only, failed
 #  PDo0, inkling     two persons lost
 #  PDg0, qwen        7 persons lost in every condition: 119 of 1,700, failed
 invalid <- fake
 drop_answers <- invalid$forecast_answers |>
   filter((setting == "FDo0" & model == "inkling" & condition == "Funding" & draw == 3) |
-           (setting == "FDg1" & model == "gemma4-26b-a4b" & draw <= 5))
+           (setting == "FDg1" & model == "gemma4-26b-a4b" & draw <= 5) |
+           (setting == "FDn1" & model == "gemma4-26b-a4b"))
+invalid$predictions <- invalid$predictions |> filter(!(setting == "FDn1" & model == "gemma4-26b-a4b"))
 drop_persons <- invalid$persona_answers |>
   filter((setting == "PDo0" & model == "inkling" & condition == "Consensus" & persona_id %in% c("p0004", "p0050")) |
            (setting == "PDg0" & model == "qwen3.8-27b" & persona_id %in% sprintf("p%04d", 0:6)))
-invalid$forecast_answers <- anti_join(invalid$forecast_answers, drop_answers, by = names(drop_answers))
+# `in_main` as the pipeline sets it: the first 12 valid answers in seed order
+invalid$forecast_answers <- anti_join(invalid$forecast_answers, drop_answers, by = names(drop_answers)) |>
+  mutate(in_main = rank(draw) <= 12, .by = c(setting, model, condition, outcome))
 invalid$persona_answers  <- anti_join(invalid$persona_answers, drop_persons, by = names(drop_persons))
 lost <- bind_rows(drop_answers |> summarise(lost = n() / 13, .by = c(setting, model)),
                   drop_persons |> summarise(lost = n(), .by = c(setting, model)))
@@ -134,7 +148,7 @@ run_analysis <- function(name) {
   out <- file.path(test_dir, paste0("results_", name))
   status <- system2("Rscript", c("R/01_analysis.R", file.path(test_dir, name), file.path(test_dir, "human_shuffled.rds"), out))
   stopifnot(status == 0)
-  map(set_names(c("comparisons", "comparisons_by_model", "scores", "run_check_jobs", "run_check_answers_used", "persona_noise", "aggregation_curves")),
+  map(set_names(c("comparisons", "comparisons_by_model", "scores", "run_check_jobs", "run_check_answers_used", "run_check_text_around_answer", "persona_noise", "aggregation_curves")),
       \(f) read_csv(file.path(out, paste0(f, ".csv")), show_col_types = FALSE))
 }
 cat("\n===== fake_run =====\n")
@@ -163,6 +177,15 @@ by_hand <- res$scores |> filter(metric == "pearson_r", version == "main", settin
   summarise(d = mean(FDo0 - PDo0)) |> pull(d)
 stopifnot(abs(by_hand - cmp$estimate[cmp$comparison == "q1_outcome" & cmp$metric == "pearson_r"]) < 1e-12)
 
+text_around <- res$run_check_text_around_answer
+stopifnot(nrow(text_around) == 45,
+          text_around$share_text_before[text_around$job == job_id("FDo0", "minimax-m3")] == 0.1,
+          text_around$share_text_after[text_around$job == job_id("FDo0", "minimax-m3")] == 0.05,
+          text_around$share_reasoning_tags[text_around$job == job_id("FDn0", "inkling")] == 0.2,
+          sum(text_around$share_text_before > 0) == 1, sum(text_around$share_text_after > 0) == 1,
+          sum(text_around$share_reasoning_tags > 0) == 1,
+          all(res$run_check_answers_used$same_as_in_main), all(res$run_check_answers_used$answers_in_main == 12))
+
 cat("\n===== fake_run_invalid =====\n")
 inv <- run_analysis("fake_run_invalid")
 left_out <- inv$comparisons |> distinct(question, comparison, models_left_out)
@@ -171,7 +194,11 @@ stopifnot(
   all(left_out$models_left_out[left_out$question %in% c("Q1", "Q2", "Appendix C")] == "qwen3.8-27b"),
   # gemma failed in FDg1: out of the comparison of reasoning only
   left_out$models_left_out[left_out$comparison == "q4_reasoning"] == "gemma4-26b-a4b",
-  sum(inv$run_check_jobs$failed_recomputed) == 2,
-  # the first 12 valid answers are used where answers 0 to 5 are missing
-  inv$run_check_answers_used |> filter(differs_from_in_main) |> nrow() == 16 + 1)
+  # the two jobs above and the job without any valid answer, which has no scores
+  sum(inv$run_check_jobs$failed_recomputed) == 3,
+  !any(inv$scores$setting == "FDn1" & inv$scores$model == "gemma4-26b-a4b"),
+  # where answers are missing, the next answers take their place: always 12
+  # answers, and they are those marked `in_main`
+  all(inv$run_check_answers_used$answers_in_main == 12), all(inv$run_check_answers_used$same_as_in_main),
+  sum(inv$run_check_answers_used$valid_answers < max(inv$run_check_answers_used$valid_answers)) == 16 + 1)
 cat("\nAll checks of the smoke test passed. The scores above are against shuffled human effects.\n")
