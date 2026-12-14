@@ -230,6 +230,14 @@ More prediction sets for each prototype, for example several wordings of each pr
 
 Features that vary within the forecast prototype only are left to a second experiment with its own registration: what one call holds (one or all interventions, one or all outcomes), and whether several models are combined. In this first experiment they are fixed at the choice of the prototype. The number of combined answers is fixed at 12 for the main analyses and looked at in Q5.
 
+# 8. Data, code and software
+
+- **This repository** holds this text, the analysis code (`R/functions.R`, `R/01_analysis.R`) and its tests. The registered version is a release of the repository.
+- **Human data.** The analysis reads the 208 observed effects and the 2,000 redraws of the participants from one file, which `R/00_export_human_inputs.R` exports from the stored results of the benchmark. The megastudy is unpublished, so the file is not part of the repository. Its SHA-256 checksum is in `data_checksums.txt`, which fixes the file at registration.
+- **Scoring.** The scores and the main intervals follow the code of the benchmark (`analysis/participant_bootstrap.R`, commit 3701981 of the benchmark's repository). `tests/01_check_scoring_against_benchmark.R` checks that the code here reproduces the stored scores and intervals of the 66 submissions.
+- **Software.** R 4.4.1. The versions of the packages are in `software_versions.txt`.
+- **Simulation pipeline.** [To be added before registration: the prompts, the drawn persons, the ids and revisions of the five models, the version of vLLM, and the commits of the pipeline.]
+
 # Appendix A: all choices of the teams {#appendix-a}
 
 Submissions, with teams in brackets. A team is counted for a choice if at least one of its submissions made it.

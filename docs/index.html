@@ -2192,6 +2192,7 @@ vertical-align: -.125em;
   </ul></li>
   <li><a href="#rules-and-limits" id="toc-rules-and-limits" class="nav-link" data-scroll-target="#rules-and-limits">6. Rules and limits</a></li>
   <li><a href="#a-second-experiment" id="toc-a-second-experiment" class="nav-link" data-scroll-target="#a-second-experiment">7. A second experiment</a></li>
+  <li><a href="#data-code-and-software" id="toc-data-code-and-software" class="nav-link" data-scroll-target="#data-code-and-software">8. Data, code and software</a></li>
   <li><a href="#appendix-a" id="toc-appendix-a" class="nav-link" data-scroll-target="#appendix-a">Appendix A: all choices of the teams</a></li>
   <li><a href="#appendix-b" id="toc-appendix-b" class="nav-link" data-scroll-target="#appendix-b">Appendix B: effect information in the benchmark</a></li>
   <li><a href="#appendix-c" id="toc-appendix-c" class="nav-link" data-scroll-target="#appendix-c">Appendix C: persona scores with the noise of the persons removed</a></li>
@@ -2763,6 +2764,16 @@ vertical-align: -.125em;
 <section id="a-second-experiment" class="level1">
 <h1>7. A second experiment</h1>
 <p>Features that vary within the forecast prototype only are left to a second experiment with its own registration: what one call holds (one or all interventions, one or all outcomes), and whether several models are combined. In this first experiment they are fixed at the choice of the prototype. The number of combined answers is fixed at 12 for the main analyses and looked at in Q5.</p>
+</section>
+<section id="data-code-and-software" class="level1">
+<h1>8. Data, code and software</h1>
+<ul>
+<li><strong>This repository</strong> holds this text, the analysis code (<code>R/functions.R</code>, <code>R/01_analysis.R</code>) and its tests. The registered version is a release of the repository.</li>
+<li><strong>Human data.</strong> The analysis reads the 208 observed effects and the 2,000 redraws of the participants from one file, which <code>R/00_export_human_inputs.R</code> exports from the stored results of the benchmark. The megastudy is unpublished, so the file is not part of the repository. Its SHA-256 checksum is in <code>data_checksums.txt</code>, which fixes the file at registration.</li>
+<li><strong>Scoring.</strong> The scores and the main intervals follow the code of the benchmark (<code>analysis/participant_bootstrap.R</code>, commit 3701981 of the benchmark’s repository). <code>tests/01_check_scoring_against_benchmark.R</code> checks that the code here reproduces the stored scores and intervals of the 66 submissions.</li>
+<li><strong>Software.</strong> R 4.4.1. The versions of the packages are in <code>software_versions.txt</code>.</li>
+<li><strong>Simulation pipeline.</strong> [To be added before registration: the prompts, the drawn persons, the ids and revisions of the five models, the version of vLLM, and the commits of the pipeline.]</li>
+</ul>
 </section>
 <section id="appendix-a" class="level1">
 <h1>Appendix A: all choices of the teams</h1>

@@ -14,6 +14,7 @@ Experimental follow-up to the Silicon Sample Benchmark. A forecast prototype and
 - `tests/01_check_scoring_against_benchmark.R`: checks that the scoring code reproduces the scores and intervals of the benchmark.
 - `tests/02_smoke_test.R`: runs the analysis on the output of a technical test run of the pipeline, with the human effects put in a random order, so that no test run is scored against the real human results.
 - `figures/`: Figure 1 with its script, and the illustration figures.
+- `data_checksums.txt`: SHA-256 checksum of the file with the human data that the analysis reads. `software_versions.txt`: R and package versions.
 
 ## Data
 
