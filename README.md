@@ -2,7 +2,7 @@
 
 Experimental follow-up to the Silicon Sample Benchmark. A forecast prototype and a persona prototype predict the results of a megastudy, with the model, the effect information and reasoning made equal.
 
-**Status: preregistration, version of 2026-12-14.** The registered run has not started. The registered version is the release of this repository that is archived on Zenodo.
+**Status: preregistration, version of 2026-12-14.** The registered run has not started. The registered version is release v1.0.0 of this repository, archived on Zenodo: <https://doi.org/10.5281/zenodo.25213789>.
 
 ## Contents
 
