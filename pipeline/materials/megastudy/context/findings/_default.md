@@ -1,0 +1,1 @@
+Earlier studies found that one brief information intervention usually has a small effect: single short texts on existing attitudes usually yield d around 0.02-0.15, i.e. roughly 0.5-4 points on a 0-100 scale, and correspondingly less on shorter scales. Effects can also be zero or go in the unintended direction.

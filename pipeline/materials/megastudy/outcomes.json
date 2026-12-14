@@ -1,0 +1,176 @@
+[
+ {
+  "outcome": "trust_multidimensional",
+  "items": [
+   "trust_competence_1",
+   "trust_competence_2",
+   "trust_competence_3",
+   "trust_integrity_1",
+   "trust_integrity_2",
+   "trust_integrity_3",
+   "trust_benevolence_1",
+   "trust_benevolence_2",
+   "trust_benevolence_3",
+   "trust_openness_1",
+   "trust_openness_2",
+   "trust_openness_3"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "mean of items"
+ },
+ {
+  "outcome": "trust_post",
+  "items": [
+   "trust_post"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "single item"
+ },
+ {
+  "outcome": "distrust_post",
+  "items": [
+   "distrust_post"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "single item"
+ },
+ {
+  "outcome": "funding_perceptions",
+  "items": [
+   "funding_perceptions"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "single item"
+ },
+ {
+  "outcome": "policy_role_mean",
+  "items": [
+   "policy_role_1",
+   "policy_role_2",
+   "policy_role_3",
+   "policy_role_4"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "mean of items"
+ },
+ {
+  "outcome": "inst_trust_mean",
+  "items": [
+   "inst_trust_epa",
+   "inst_trust_nasa",
+   "inst_trust_noaa",
+   "inst_trust_universities",
+   "inst_trust_federal_gov"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "mean of items"
+ },
+ {
+  "outcome": "belief_post",
+  "items": [
+   "belief_post"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "single item"
+ },
+ {
+  "outcome": "concern_mean",
+  "items": [
+   "concern_1",
+   "concern_2",
+   "concern_3"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "mean of items"
+ },
+ {
+  "outcome": "policy_general",
+  "items": [
+   "policy_general"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "single item"
+ },
+ {
+  "outcome": "policy_specific_mean",
+  "items": [
+   "policy_specific_1",
+   "policy_specific_2",
+   "policy_specific_3",
+   "policy_specific_4",
+   "policy_specific_5",
+   "policy_specific_6",
+   "policy_specific_7"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "mean of items"
+ },
+ {
+  "outcome": "behavior_mean",
+  "items": [
+   "behavior_meat",
+   "behavior_transport",
+   "behavior_solar",
+   "behavior_fly",
+   "behavior_talk",
+   "behavior_donate"
+  ],
+  "range": [
+   0,
+   100
+  ],
+  "rule": "mean of items"
+ },
+ {
+  "outcome": "donation_ams",
+  "items": [
+   "donation_ams"
+  ],
+  "range": [
+   0,
+   10
+  ],
+  "rule": "single item"
+ },
+ {
+  "outcome": "newsletter_signup",
+  "items": [
+   "newsletter_signup"
+  ],
+  "range": [
+   0,
+   1
+  ],
+  "rule": "single item"
+ }
+]

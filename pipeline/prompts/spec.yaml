@@ -1,0 +1,283 @@
+# Prompt specification: every piece of text a model sees.
+#
+# The pipeline renders its prompts from this file (src/fd/prompts.py), so what is written
+# here is what runs. The wording follows the closest prompt among the submissions of the
+# many-team study, changed only where the information rules below require it.
+#
+# Checks run on every render (fd.prompts.check), and rendering fails if one is violated:
+#   - information parity: at each level of effect information, every variant of both
+#     approaches receives the same set of information categories;
+#   - result-related categories appear only in `context`, never at level `none`;
+#   - every {placeholder} is a known slot.
+#
+# Part fields:
+#   id         unique; referenced in rendered/annotated prompts
+#   approach   forecast | persona
+#   variants   which variants use it (default: all of the approach)
+#   levels     effect-information levels where it appears (default: all)
+#   role       system | user (one message per role, parts in file order)
+#   attach     true = joined to the previous part with a single newline (default: blank line)
+#   info       information categories this part carries (see `info_categories`)
+#   text       the text; {slots} are filled by the pipeline
+
+version: draft-2026-12-10
+
+info_categories:
+  # what participants saw, or what defines the task; in every prompt or pipeline of an approach
+  transition: texts shown to all participants before the stimulus
+  stimulus: the intervention text
+  control: the control (filler) texts
+  outcomes: the outcome questions with their scales
+  population: who the respondents are
+  design: randomized, between subjects, outcomes right after the text, effect = difference to control
+  # result-related: only in `context`, never at level none
+  purpose_direction: what the interventions were meant to achieve
+  findings: results of earlier studies
+
+result_related: [purpose_direction, findings]
+
+# Effect information. Each entry is ONE text, given word for word to both approaches
+# (information parity). Only the heading around it differs (parts fc.background and
+# pe.background).
+context:
+  - id: ctx.purpose
+    levels: [general, outcome_specific]
+    info: [purpose_direction]
+    file: "materials/{study}/context/purpose.md"
+  - id: ctx.findings
+    levels: [general]
+    info: [findings]
+    file: "materials/{study}/context/findings/{condition_slug}.md | materials/{study}/context/findings/_default.md"
+  - id: ctx.findings_outcome
+    levels: [outcome_specific]
+    info: [findings]
+    file: "materials/{study}/context/findings/_outcome_specific.md"
+
+# Information an approach receives through the pipeline's structure, not through prompt
+# text. Counted in the parity check.
+pipeline:
+  persona:
+    - info: population
+      how: Personas are drawn from the population model (GSS respondents); the sample plays the respondents.
+    - info: design
+      how: Each persona reads one text; the effect is computed by us as condition mean minus control mean.
+  forecast: []
+
+parts:
+  # ---------------------------------------------------------------- forecast
+  # One user message, no system prompt.
+  - id: fc.frame
+    approach: forecast
+    role: user
+    info: []
+    text: |-
+      You are forecasting the results of a blinded randomized behavioral megastudy,
+      not answering as an individual participant.
+
+  - id: fc.population
+    approach: forecast
+    role: user
+    info: [population]
+    text: |-
+      TARGET STUDY
+      - Population: U.S. adults recruited from an opt-in panel,
+        with census-based cross-quotas on gender x age and gender x race/ethnicity.
+
+  - id: fc.design
+    approach: forecast
+    role: user
+    attach: true
+    info: [design]
+    text: |2-
+      - Design: between subjects. Each participant receives one intervention or one
+        randomly selected neutral control text, then completes the outcomes.
+
+  - id: fc.estimand_direct
+    approach: forecast
+    variants: [forecast_direct]
+    role: user
+    attach: true
+    info: [design]
+    text: |2-
+      - Estimand: for every outcome, predict the average treatment effect (ATE) in
+        original outcome units: intervention-group mean minus control-group mean.
+
+  - id: fc.estimand_outcome
+    approach: forecast
+    variants: [forecast_outcome]
+    role: user
+    attach: true
+    info: [design]
+    text: |2-
+      - Estimand: for this outcome, predict the average treatment effect (ATE) in
+        original outcome units: intervention-group mean minus control-group mean.
+
+  - id: fc.background
+    approach: forecast
+    levels: [general, outcome_specific]
+    role: user
+    info: []
+    text: |-
+      BACKGROUND INFORMATION
+      {background}
+
+  - id: fc.transition
+    approach: forecast
+    role: user
+    info: [transition]
+    text: |-
+      BEFORE THE TEXT, ALL PARTICIPANTS WERE TOLD
+      {transition}
+
+  - id: fc.control
+    approach: forecast
+    role: user
+    info: [control]
+    text: |-
+      CONTROL MATERIAL
+      {control_texts}
+
+  - id: fc.intervention
+    approach: forecast
+    variants: [forecast_direct]
+    role: user
+    info: [stimulus]
+    text: |-
+      INTERVENTION
+      {intervention_text}
+
+  - id: fc.intervention_all
+    approach: forecast
+    variants: [forecast_outcome]
+    role: user
+    info: [stimulus]
+    text: |-
+      INTERVENTIONS (16, each vs control)
+
+      {interventions}
+
+  - id: fc.outcomes
+    approach: forecast
+    variants: [forecast_direct]
+    role: user
+    info: [outcomes]
+    text: |-
+      OUTCOMES AND NATIVE SCALES
+      {outcome_definitions}
+
+  - id: fc.outcome_one
+    approach: forecast
+    variants: [forecast_outcome]
+    role: user
+    info: [outcomes]
+    text: |-
+      THE OUTCOME YOU ARE PREDICTING
+      {outcome_definitions}
+
+  - id: fc.task_direct
+    approach: forecast
+    variants: [forecast_direct]
+    role: user
+    info: []
+    text: |-
+      TASK
+      Forecast one signed numeric ATE for every outcome. Pay close attention to outcome
+      direction: for example, higher `distrust_post` means more distrust, so a gain in
+      trust would appear as a negative ATE on `distrust_post`.
+
+  - id: fc.task_outcome
+    approach: forecast
+    variants: [forecast_outcome]
+    role: user
+    info: []
+    text: |-
+      TASK
+      Forecast one signed numeric ATE on this outcome for every intervention. Pay close
+      attention to outcome direction: for example, higher `distrust_post` means more
+      distrust, so a gain in trust would appear as a negative ATE on `distrust_post`.
+
+  - id: fc.return
+    approach: forecast
+    role: user
+    info: []
+    text: |-
+      Return all {n_outcomes} required numeric fields. Do not return uncertainty intervals.
+
+  - id: fc.format_direct
+    approach: forecast
+    variants: [forecast_direct]
+    role: user
+    attach: true
+    info: []
+    text: |-
+      Reply only with a JSON object that maps each outcome id to your forecast ATE (a number).
+
+  - id: fc.format_outcome
+    approach: forecast
+    variants: [forecast_outcome]
+    role: user
+    attach: true
+    info: []
+    text: |-
+      Reply only with a JSON object that maps each intervention number ("1" to "16") to your
+      forecast ATE (a number).
+
+  # ---------------------------------------------------------------- persona
+  # Participant perspective, survey frame, no note that the respondent is an AI, all items in
+  # one call, JSON, no reasoning. Profile as question-answer pairs.
+  - id: pe.frame
+    approach: persona
+    role: system
+    info: []
+    text: |-
+      You are a survey respondent.
+
+      Adopt the respondent profile provided below and answer the survey as this
+      respondent.
+
+      Use the response scales exactly as provided. Do not explain or justify your
+      answers. Do not discuss the study design or what most people would answer.
+
+      Return only the requested structured responses.
+
+  - id: pe.background
+    approach: persona
+    levels: [general, outcome_specific]
+    role: user
+    info: []
+    text: |-
+      BACKGROUND THE RESPONDENT KNOWS
+      {background}
+
+  - id: pe.persona
+    approach: persona
+    role: user
+    info: []
+    text: |-
+      RESPONDENT PROFILE
+      {persona}
+
+  - id: pe.transition
+    approach: persona
+    role: user
+    info: [transition]
+    text: |-
+      SURVEY MATERIAL
+      {transition}
+
+  - id: pe.stimulus
+    approach: persona
+    role: user
+    info: [stimulus, control]
+    text: |-
+      {stimulus}
+
+  - id: pe.items
+    approach: persona
+    role: user
+    info: [outcomes]
+    text: |-
+      SURVEY QUESTIONS
+      {items}
+
+      Return a single JSON object with one integer value per question key. Return raw item responses only.
