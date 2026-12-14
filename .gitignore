@@ -1,0 +1,8 @@
+data/
+no_git/
+.Rproj.user
+.DS_Store
+*.html
+*_files/
+.quarto/
+CLAUDE.md

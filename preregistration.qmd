@@ -1,0 +1,408 @@
+---
+title: "Do forecasts predict a megastudy better than personas when model and effect information are equal?"
+subtitle: "An experimental follow-up to the Silicon Sample Benchmark. Preregistration, draft of 2026-12-14"
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+# 1. Rationale
+
+In the Silicon Sample Benchmark, 26 teams submitted 66 predictions of the results of an unpublished megastudy. Forecasting pipelines scored higher than persona pipelines. This comparison is confounded, because the two kinds differed in many features at once. Forecasts more often carried information on the effects to expect, ran on more capable models and reasoned more often.
+
+Here we compare the two kinds with these features made equal. We use two terms.
+
+- A **prototype** is the skeleton of its kind. For every feature that we do not vary, it takes the choice that the teams of that kind made most often. There is a forecast prototype and a persona prototype.
+- A **factor** is a feature that we vary. There are three: effect information, the model, and reasoning.
+
+Figure 1 shows both prototypes step by step, with the factors in orange.
+
+![**Figure 1. The two prototypes and the three factors.** Each row is one step from the prompt to the score.](figures/figure_prototypes_2026-12-11.png){width=100%}
+
+# 2. Research questions
+
+**Main question (Q1).** Does the forecast prototype predict the effects better than the persona prototype when the model, the effect information and reasoning are equal?
+
+In the benchmark, forecasts scored a correlation of 0.53 and persona submissions 0.38. Forecasts also predicted smaller effects (mean absolute effect 1.4 against 3.8 percentage points, observed 1.1). Q1 asks whether such a difference remains once the two kinds run on the same model, with the same effect information and without reasoning.
+
+**What to expect from the answer.** We measure two things: the size of the predicted effects (error) and their order (correlation). On the size, the experiment will give a clear answer. On the order, it has low power: it will show only a large difference, of about 0.20 or more, because the human data order the effects with a lot of noise ([section 5.5](#detect)). More calls, persons or models do not change this.
+
+**Secondary questions.** Each asks what one factor changes.
+
+- **Q2, effect information.** How much does effect information in the prompt change the predictions of each prototype?
+- **Q3, model.** Are the answers to Q1 and Q2 the same in each of the five models?
+- **Q4, reasoning.** Does reasoning change the scores of the forecast prototype?
+- **Q5, number of answers and persons.** How do the scores change with the number of answers, or of simulated persons, behind one prediction?
+
+All results of the benchmark cited in this plan are associations across teams. They are no evidence on what a feature does.
+
+# 3. The two prototypes
+
+Our coding of the 66 submissions has 31 forecasting submissions from 13 teams and 35 persona submissions from 18 teams. We count submissions and give teams in brackets. All choices of the teams are in [Appendix A](#appendix-a). The prompts were derived by team votes: for each building block, the choice of the most teams was taken. Counting submissions gives the same prompts.
+
+**What defines a kind of pipeline.** One feature separates the two kinds: what the model is asked for (step 3 in Figure 1). In a persona pipeline, the model is given a description of a person, reads one text and answers the survey as that person. Effects are the differences between the simulated persons in an intervention and in the control group. In a forecasting pipeline, the model is asked to predict an average result directly. The forecast prototype asks the model to state the effects, as 18 of the 31 forecasting submissions did.
+
+**Fixed features.** Tables 1 and 2 list every fixed feature of a prototype, how many submissions of its kind made the same choice, and where the text of the prompt comes from. Each prompt is built on the deposited prompt of one team and changed only where needed: team_16 for the forecast prototype and team_10 for the persona prototype. The full prompts with every change are in the prompt document.
+
+**Table 1. The forecast prototype.** Submissions out of 31 that made the choice, teams in brackets.
+
+| Step | Feature | Choice of the prototype | Submissions (teams) | Text of the prompt from |
+|----|----------------|--------------------------|------------------------|------------------|
+| 1 | Role given to the model | forecaster of the study's results | expert or forecaster 25 (9) | team_16, unchanged |
+| 1 | Description of a person | none | 30 (13) | |
+| 1 | The megastudy described | its design and sample | 30 (12) | team_16, sample size removed |
+| 1 | Aim of the interventions | not stated (stated with effect information, section 4) | 14 (8) | |
+| 1 | Texts | the two introduction texts, the three control texts and one intervention text, in full | intervention texts in full 24 (9) | the survey, word for word |
+| 1 | Outcomes | the 13 outcomes with their items and scales | | built from the codebook and the survey, heading from team_16 |
+| 2 | Tools, correction of effect sizes, baseline information | none | 28, 19, 16 | |
+| 2 | Temperature | 1.0 | 6 (3) † | |
+| 3 | What the model returns | the 13 effects of one intervention, as differences to control in the unit of the outcome | effects stated by the model 18 (9). One intervention with all outcomes in a call 15 (6) | team_16, with its hint on small effects removed |
+| 3 | Readout | stated number | 29 (13) | |
+| 4 | Answers behind one prediction | 12 answers to the same prompt, combined by the median | several 24 (10). Number of answers: [Appendix E](#appendix-e). Combined by the median 11 (6). The same prompt 11 (6) † | |
+| 4 | Models behind one prediction | one | 18 (10) | |
+
+† Two choices are not the most common ones. Slightly more submissions varied the prompt between answers (13) than repeated it (11). And more used the provider's default temperature (14) than 1.0. We set 1.0 so that both prototypes run at the same temperature.
+
+**Table 2. The persona prototype.** Submissions out of 35 that made the choice, teams in brackets.
+
+| Step | Feature | Choice of the prototype | Submissions (teams) | Text of the prompt from |
+|----|----------------|--------------------------|------------------------|------------------|
+| 1 | Role given to the model | the person who answers | 19 (10) | team_10, unchanged |
+| 1 | Description of a person | the megastudy's six demographic questions with the person's answers | demographic attributes only 19 (9) | format from team_6, heading from team_10 |
+| 1 | Source of the persons | respondents of the General Social Survey 2024, drawn to the megastudy's quotas | real respondents 19 (11) | |
+| 1 | The megastudy described | no | 20 (10) | |
+| 1 | Aim of the interventions | not stated (stated with effect information, section 4) | 29 (15) | |
+| 1 | Texts | the two introduction texts and the one text that the person reads, in full | texts in full 22 (13) | the survey, word for word |
+| 2 | Reasoning | off | 20 (11) | |
+| 2 | Tools, correction of effect sizes, baseline information | none | 35, 25, 30 | |
+| 2 | Temperature | 1.0 | 16 (10) | |
+| 3 | What the model returns | answers to all 44 survey items in one call | all items in one call 14 (8) | heading and last line from team_10, items from the survey |
+| 3 | Readout | stated number | 27 (14) | |
+| 4 | Persons | 1,000 per condition, drawn independently in each condition, with replacement, from 2,786 respondents weighted to the megastudy's quotas. The same draws in every setting and model | separate persons in each condition 21 (10) | |
+| 4 | Answers for each person | one | 28 (16) | |
+| 4 | Models behind one prediction | one | 29 (17) | |
+
+**The text on extreme weather.** One intervention text has a version for each participant's state. A simulated person's state is drawn within the respondent's census region, weighted by the state's 2024 population, and the person reads the version for that state. The forecast prompt shows all four versions.
+
+**What differs between the prototypes besides the defining feature.** Three fixed features differ, because the most common choice differs between the kinds. The forecast prototype is told about the study and its sample, and the persona prototype is not. The model is addressed as a forecaster, or as the person who answers. And one predicted effect rests on 12 answers to the same prompt, or on one answer from each of 1,000 persons per condition. Q1 compares the two kinds as the teams typically built them. It cannot say which of these differences carries a difference in scores.
+
+# 4. The three factors
+
+Table 3 gives the levels of each factor and how many submissions of the benchmark were at each level.
+
+**Table 3. Factors, levels and their frequency in the benchmark.**
+
+| Factor | Level | Varied in | Forecasts (of 31) | Personas (of 35) |
+|--------------|------------------------------|--------------|--------------------|--------------------|
+| Effect information | none | both prototypes | 7 | 26 |
+| | general: effects are small | both prototypes | 5 | 8 |
+| | outcome-specific: also, some outcomes change more | both prototypes | 11 | 1 |
+| | not varied: also information on single interventions | | 8 | 0 |
+| Model | five open-weight models | both prototypes | open weights 6, closed 18, mixed 7 | open weights 20, closed 12, mixed 3 |
+| Reasoning | off | both prototypes | no 5, unknown 4 | no 20, unknown 3 |
+| | on | forecast prototype | yes 12, in part 10 | yes 9, in part 3 |
+
+## 4.1 Effect information
+
+Effect information is what a pipeline is told, from outside the model, about the effects to expect. The same text is added to the prompt of both prototypes.
+
+| Level | Text added to the prompt |
+|------|------------------------------|
+| None | nothing |
+| General | "The study tests 16 different short text interventions designed to strengthen trust in climate scientists. Earlier studies found that one brief information intervention usually has a small effect: single short texts on existing attitudes usually yield d around 0.02-0.15, i.e. roughly 0.5-4 points on a 0-100 scale, and correspondingly less on shorter scales. Effects can also be zero or go in the unintended direction." |
+| Outcome-specific | the general text, with one sentence added before its last sentence: "The directly targeted attitude usually moves most; distal attitudes move less; real-money and opt-in behaviours move least of all and are frequently indistinguishable from zero." |
+
+- **Source.** The sentences come from the prompts of three teams (team_32, team_16, team_3), deposited before the human results were public. Instructions were changed into statements, so that the same text fits both prototypes. The half-sentence on shorter scales is ours, because several outcomes are not on a scale from 0 to 100.
+- **Place.** In the forecast prompt the text follows the description of the study. In the persona prompt it stands before the description of the person, and simulated persons in the control condition receive it too.
+- **The aim.** The two informed levels state the aim of the interventions. In the benchmark the aim came mostly together with effect information: 12 of the 24 forecasts with effect information stated it, and 1 of the 7 without. The step from "none" to "general" therefore adds the aim and the size together.
+- **Equal text, perhaps unequal use.** A forecaster can apply a stated size directly to the number it returns. A simulated person answers single items as one person. In the benchmark, 3 of 35 persona submissions had effect information in the prompt, and 7 brought it in through their code. For the persona prototype, Q2 therefore tests a form that persona teams rarely used. The elements of effect information that the teams used are in [Appendix B](#appendix-b).
+
+## 4.2 Model
+
+Five open-weight models, all released before 2026-09-02 (the public talk on the human results), run offline with vLLM on the MPCDF cluster, each pinned to one version.
+
+| Model | Parameters (total / active) | Capability score (ECI, Epoch) |
+|---|---|---|
+| DeepSeek V4 Flash | 284B / 13B | 154.3 |
+| MiniMax M3 | 428B / 23B | 147.8 |
+| Inkling (Thinking Machines) | 975B / 41B | 148.4 |
+| Qwen3.8 27B | 27B | 152.6 |
+| Gemma 4 26B-A4B | 25B / 4B | 141.6 |
+
+Of the 30 forecasting submissions with a known capability score, 23 ran on a more capable model than any of the five.
+
+## 4.3 Reasoning
+
+The forecast prototype runs with reasoning off and with reasoning on, at each model's default level. The persona prototype runs with reasoning off. The main comparison uses reasoning off for both, so that reasoning is equal. The forecast prototype with reasoning on is the forecast prototype in the form that most forecast teams used.
+
+## 4.4 Runs
+
+| Per model | Settings | Calls |
+|---|---|---|
+| Forecast prototype: 3 levels of effect information × 2 levels of reasoning, 120 answers each, 16 calls for one answer | 6 | 11,520 |
+| Persona prototype: 3 levels of effect information, 17 conditions × 1,000 persons | 3 | 51,000 |
+
+This gives 62,520 calls per model and 312,600 for the five models. Every single answer is stored.
+
+Each forecast is asked 120 times, ten times the 12 answers behind a main prediction. The main analyses use the first 12 valid answers in the order of their preset seeds. All 120 are used for Q5 only.
+
+Answer budgets: forecasts 4,000 tokens without reasoning and 36,000 with reasoning, personas 1,500. Retries of invalid answers come on top.
+
+# 5. Analysis
+
+## 5.1 From answers to scores
+
+A prediction set is the 208 predicted effects (16 interventions × 13 outcomes) of one setting on one model, in percentage points of the scale range.
+
+- *Forecast prototype.* A predicted effect is the median of 12 answers to the same prompt. Why 12: the forecast teams that combined answers from several models used about 10 answers per model. Teams that asked one model repeatedly, as the prototype does, used fewer, typically 3 to 5. All numbers are in [Appendix E](#appendix-e).
+- *Persona prototype.* A predicted effect is the mean answer in a condition minus the mean answer in control.
+
+Each prediction set is compared with the 208 effects observed in the full human sample, with the code of the benchmark. "Predicts better" has two parts, and each gets its own measure.
+
+- *Order:* the Pearson correlation across the 208 effects, the main measure of the benchmark. It says whether a pipeline knows which effects are larger, and ignores their size. A perfect prediction would reach about 0.68, because the observed effects carry sampling noise.
+- *Error:* the root mean squared error (RMSE) in percentage points. It says how far the predictions lie from the observed effects, size included. A perfect prediction would reach about 1.0. Predicting zero for every effect gives 1.40. In the benchmark, 22 of 31 forecasts and 1 of 35 persona submissions were below 1.40.
+
+Unless stated otherwise, scores come from the runs with reasoning off.
+
+## 5.2 Q1, the main question
+
+For each model we use four prediction sets: each prototype without effect information, and each prototype at the outcome-specific level.
+
+| | Without effect information | With effect information |
+|---|---|---|
+| Forecast prototype | F0 | F1 |
+| Persona prototype | P0 | P1 |
+
+Q1 is answered twice: F0 against P0, and F1 against P1. Each comparison is made within a model and then averaged over the five models. On the correlation it is a difference. On the error it is a ratio, because errors of different size are compared (a fall from 4 to 2 and a fall from 2 to 1 are both a halving). The ratios of the five models are averaged as a geometric mean.
+
+The main results are these four numbers: Q1 without and with effect information, on the correlation and on the error. We expect a higher correlation and a lower error for the forecast prototype in both. Every other number in this plan is secondary.
+
+As in the paper, the comparison on the correlation is also reported across outcomes only and across interventions only. The human data order the interventions with low reliability, so the comparison across interventions will be imprecise.
+
+## 5.3 Q2 to Q4
+
+- *Q2, effect information.* From the same four prediction sets: F1 against F0 says what effect information changes for the forecast prototype, and P1 against P0 what it changes for the persona prototype. The general level is reported in the same way. We expect a lower error with effect information for the forecast prototype, and state no expectation for the persona prototype. Two things are known in advance. The general text states a number range, so a lower error shows that a model uses the number it is given. And about half of the variance of the observed effects lies between the outcomes, so the sentence on outcomes supplies much of what the correlation rewards.
+- *Q3, model.* The results of Q1 and Q2 for each model, on both measures, in one figure. We report in how many of the five models a result has the same sign as the average. We claim no difference between models and no trend over capability on the correlation, where one model's result is imprecise.
+- *Q4, reasoning.* Reasoning on against off for the forecast prototype, averaged over the three levels of effect information and the five models. We also report Q1 with the forecast prototype at reasoning on.
+- *Q5, number of answers and persons.* We report two **aggregation curves**: the scores as a function of how many answers, or persons, are combined into one prediction.
+    - *Forecast prototype.* The scores with the median of 1, 2, 4 and more answers, up to all 120. The score at a given number is the average over 1,000 random draws of that many answers from the 120. The curve shows how much the noise of single answers lowers the scores, what further answers add, and whether 12 answers represent the forecast prototype fairly.
+    - *Persona prototype.* The scores with 25, 50 and more persons per condition, up to all 1,000. The score at a given number is the average over 1,000 random draws of that many persons from the 1,000, the same draws in every setting and model. The curve ends at the score with the noise of the persons removed ([Appendix C](#appendix-c)), which stands for a prediction from infinitely many persons.
+    - Each curve is reported for every setting, for each model and as the mean of the models, on both measures. The main results are not points of these curves: they use the first 12 answers, which is one draw of 12, and the curve at 12 is the average over 1,000 draws.
+    - We also report the scores of the forecast prototype with all 120 answers beside the main scores with 12, and Q1 with the forecast prototype at 120 answers.
+
+![**Figure 2. The form of the aggregation curves, with simulated data.** The figure serves to illustrate. Its data are random numbers and say nothing about the results, and the final figure may show other numbers of answers and persons. Lines: mean of the five models. Bands: 95% interval from the redrawn human participants. Dotted vertical lines: the main analyses (12 answers, 1,000 persons). Horizontal lines: persona scores with the noise of the persons removed.](figures/illustration_aggregation_curves.png){width=100%}
+
+## 5.4 Uncertainty and how we read a result
+
+**Main intervals: the intervals of the paper.** The human participants are redrawn 2,000 times (the redraws stored for the benchmark, the same for all prediction sets), and every prediction set is scored against each redrawn sample. The prediction sets stay fixed. For each prediction set, the 2,000 scores are shifted so that they are centred on its observed score (correlations on Fisher's z scale, where no value can pass 1). Every comparison is then computed in each of the 2,000 samples, and its 95% interval runs from the 2.5th to the 97.5th percentile. This is the method of the paper, with the same code, and its coverage was checked there.
+
+Models, interventions and outcomes are held fixed. The interval says where a result would lie if the megastudy were run again with new participants. Beside it we report the same result with the 16 interventions resampled 2,000 times and with one outcome left out at a time, for the correlation across all effects and for the error.
+
+**A second interval: the noise of the simulation.** As a secondary result we report every comparison with the observed human effects held fixed and the simulation redrawn 2,000 times. Each time we draw the 12 answers of each forecast anew with replacement (for the predictions from all answers, the 120 answers), and the 1,000 persons of each condition anew with replacement. The 13 effects that one call returns are drawn together. The interval is placed around the observed result in the same way as the main interval. The persons are the same in every setting and model, so one redraw of the persons is applied to all settings and models. This interval says how much a result would move if the simulations were run again. It does not include the noise of the human sample, which is the larger part for the correlation ([Appendix D](#appendix-d)).
+
+We register no significance test. Results are read as follows.
+
+- The interval excludes zero (for a ratio, one): we report the direction and the estimate with its interval.
+- The interval includes it: we report the estimate and the two ends of the interval. We do not write that there is no difference.
+- For Q1 on the correlation, we also state whether the difference seen in the benchmark (0.15) lies inside the interval.
+
+## 5.5 Power {#detect}
+
+**Correlation.** The limit is the noise of the human sample, and more calls do not change it. We expect the 95% interval of Q1 on the correlation to reach ±0.14 to ±0.24 around the estimate. The difference in the benchmark was 0.15, and a difference would have to be 0.20 to 0.35 to be found with a probability of 80%. A result that fits both no difference and the benchmark's difference is therefore likely, and we will report it as such. [Appendix D](#appendix-d) shows how these numbers were computed.
+
+More prediction sets for each prototype, for example several wordings of each prompt, would lower this only a little. In the benchmark, the mean of 31 forecasts against the mean of 35 persona submissions still had a standard error of 0.055, against 0.07 to 0.12 here. We therefore run one prompt for each prototype and state the low power on the correlation as a limit of this experiment.
+
+ For Q2, the change within the forecast prototype is more precise (standard deviation about 0.03 from the human sample).
+
+**Error.** It is far more precise: the standard deviation of a difference in RMSE is 0.1 to 0.2 percentage points, against a benchmark difference of 3.0.
+
+**Noise of the simulated persons.** With 1,000 separate persons per condition, one predicted effect of the persona prototype has a standard error of about 1.1 percentage points, as large as the observed effects. A persona prototype that was right on average would still have an error of about 1.5, above the 1.40 of predicting zero. The main results use the predictions as the pipeline produces them, because that is what a user of such a pipeline gets. As a secondary result we report every persona score with this noise removed ([Appendix C](#appendix-c)).
+
+# 6. Rules and limits
+
+- **Everything is fixed before the first run.** We already know the human results. The prompts, the models and their settings, the persons and the analysis code are therefore deposited before the first call.
+- **Invalid answers.** An answer is invalid if it was cut off at the token limit, holds no readable JSON, lacks an expected number, or has a value outside its range: for a simulated person the item's scale, for a forecast an effect larger than the width of the outcome's scale. An invalid answer is requested again with a new, preset seed, up to 3 times, and the first valid answer is used. A setting with more than 5% invalid answers after that is reported as failed, and its model is left out of Q1 and Q2, and of every other comparison that uses the setting. The number of answers that needed a retry is reported per setting.
+- **Every run is reported.** No run is repeated after it has been scored. Changes after registration are listed with their reasons.
+- **Limits.** On the correlation the experiment has low power ([section 5.5](#detect)). The results hold for two prototypes with one prompt each, five open models that are less capable than the models of most forecasting submissions, and one megastudy of small effects on attitudes. They do not show which kind of pipeline is better in general. With reasoning off, models sometimes wrote visible reasoning before the answer (about 1% of the forecast answers of one model in the test runs), so reasoning on against off is not a clean contrast. We report the share of such answers per setting.
+
+# 7. A second experiment
+
+Features that vary within the forecast prototype only are left to a second experiment with its own registration: what one call holds (one or all interventions, one or all outcomes), and whether several models are combined. In this first experiment they are fixed at the choice of the prototype. The number of combined answers is fixed at 12 for the main analyses and looked at in Q5.
+
+# Appendix A: all choices of the teams {#appendix-a}
+
+Submissions, with teams in brackets. A team is counted for a choice if at least one of its submissions made it.
+
+**Table A1. Forecast submissions (31 submissions, 13 teams).**
+
+| Feature | Choices |
+|---|---|
+| Role given to the model | expert or forecaster 25 (9) · no role 5 (4) · mixed 1 (1) |
+| Description of a person | none 30 (13) · extensive record of a real person 1 (1) |
+| The megastudy described | design and sample 30 (12) · sample only 1 (1) |
+| Aim of the interventions stated | no 14 (8) · yes 13 (7) · unclear 4 (2) |
+| Intervention texts | in full 24 (9) · some shortened 5 (4) · summaries 2 (1) |
+| Where an effect comes from | the model states the effect 18 (9) · the model states means of conditions 9 (5) · a formula builds it from what the model supplies 4 (3) |
+| Unit of the forecast | scale points 19 (9) · levels of conditions 9 (5) · percent or percentage points 3 (2) |
+| Interventions in one call | one 22 (8) · several or all 9 (6) |
+| Outcomes in one call | all 17 (8) · one 12 (7) · no call per outcome 2 (2) |
+| Step that compares the interventions | no 20 (8) · yes 11 (7) |
+| Readout | stated number 29 (13) · token probabilities 1 (1) · distribution, then a draw 1 (1) |
+| Answers behind one prediction | several 24 (10) · one 7 (5) |
+| Number of answers, where several (24) | median 12, range 2 to 80 ([Appendix E](#appendix-e)) |
+| How answers are combined, where several (24) | median 11 (6) · other rule 9 (4) · mean 4 (4) |
+| Prompt of the combined answers, where several (24) | different prompts 13 (5) · the same prompt 11 (6) |
+| Models behind one prediction | one 18 (10) · several 13 (6) |
+| Reasoning | yes 12 (9) · in part 10 (4) · no 5 (3) · unknown 4 (3) |
+| Tools or web search | none 28 (12) · tools 2 (2) · unclear 1 (1) |
+| Weights of the models | closed 18 (8) · mixed 7 (3) · open 6 (4) |
+| Temperature of the main model | provider default 14 (7) · 1.0 6 (3) · 0 or close to 0 6 (2) · 0.5 3 (2) · not reported 2 (2) |
+| Correction of effect sizes | none 19 (13) · fitted on earlier human data 5 (3) · constant set by the team 4 (2) · level taken from the literature 3 (1) |
+| Baseline levels given | no 16 (9) · yes 12 (5) · unclear 3 (2) |
+| Tuned or checked on earlier studies | tuned 17 (7) · no 13 (8) · checked 1 (1) |
+
+**Table A2. Call structure of the forecast submissions.**
+
+| Interventions in one call | Outcomes in one call | Submissions (teams) |
+|---|---|---|
+| one | all | 15 (6) |
+| one | one | 7 (4) |
+| several or all | one | 5 (3) |
+| several or all | all | 2 (2) |
+| several or all | no call per outcome | 2 (2) |
+
+**Table A3. Persona submissions (35 submissions, 18 teams).**
+
+| Feature | Choices |
+|---|---|
+| Role given to the model | participant 19 (10) · observer who predicts the person's answers 11 (6) · mixed 5 (4) |
+| Description of a person | demographic attributes only 19 (9) · extensive record of a real person 10 (5) · demographics and a few attitudes 4 (3) · not disclosed 2 (1) |
+| Source of the persons | real survey respondents 19 (11) · synthetic profiles 11 (5) · own texts of real people 2 (1) · generated biographies 2 (1) · interviews 1 (1) |
+| Profiles matched to the quotas of the megastudy | yes 23 (12) · no 12 (7) |
+| Persons across conditions | separate persons 21 (10) · the same persons 14 (8) |
+| The megastudy described | not described 20 (10) · sample only 9 (6) · unclear 5 (2) · design and sample 1 (1) |
+| Aim of the interventions stated | no 29 (15) · unclear 5 (2) · yes 1 (1) |
+| Intervention texts | in full 22 (13) · some shortened 9 (4) · unclear 4 (2) |
+| Items in one call | all 14 (8) · one 12 (7) · a block 9 (5) |
+| Readout | stated number 27 (14) · distribution, then a draw 6 (3) · hidden states 1 (1) · mixed 1 (1) |
+| Answers for each person | one 28 (16) · several 6 (3) · does not apply 1 (1) |
+| Models behind one prediction | one 29 (17) · several 6 (4) |
+| Kind of model | chat model 29 (16) · base model 3 (1) · fine-tuned 2 (1) · mixed 1 (1) |
+| Reasoning | no 20 (11) · yes 9 (5) · in part 3 (2) · unknown 3 (2) |
+| Weights of the models | open 20 (10) · closed 12 (7) · mixed 3 (2) |
+| Temperature of the main model | 1.0 16 (10) · another value 11 (6) · not reported 5 (3) · provider default 3 (2) |
+| Correction of effect sizes | none 25 (17) · fitted on earlier human data 5 (4) · other 3 (3) · level taken from the literature 1 (1) · constant set by the team 1 (1) |
+| Effect information, any form | no 26 (15) · yes 9 (7) |
+| Effect information in the prompt | no 30 (15) · yes 3 (2) · unclear 2 (1) |
+
+**Table A4. Source of the persons, by what the prompt said about a person.** Submissions (teams).
+
+| Source | Demographic attributes only | Demographics and a few attitudes | Extensive record of a real person | Not disclosed | All |
+|---|---|---|---|---|---|
+| Real survey respondents | 8 (4) | 4 (3) | 7 (4) | | 19 (11) |
+| Synthetic profiles | 11 (5) | | | | 11 (5) |
+| Interviews with real people | | | 1 (1) | | 1 (1) |
+| Own texts of real people | | | 2 (1) | | 2 (1) |
+| Generated biographies | | | | 2 (1) | 2 (1) |
+| All | 19 (9) | 4 (3) | 10 (5) | 2 (1) | 35 (18) |
+
+**Table A5. Surveys behind the 19 submissions with real survey respondents.** From the coders' notes.
+
+| Survey | Submissions | Teams |
+|---|---|---|
+| General Social Survey | 6 | 3 |
+| Time-sharing Experiments for the Social Sciences (TESS) | 4 | 2 |
+| Climate Change in the American Mind | 3 | 1 |
+| Twin-2K-500 panel | 2 | 1 |
+| Cooperative Election Study | 1 | 1 |
+| American National Election Studies | 1 | 1 |
+| World Values Survey | 1 | 1 |
+| Sample of an earlier megastudy on climate messages | 1 | 1 |
+
+# Appendix B: effect information in the benchmark {#appendix-b}
+
+**Table B1. Elements of effect information.** Submissions in which the element is present, with teams in brackets. Unclear: the content could not be seen.
+
+| Block | Element | Forecasts (of 31) | Unclear | Personas (of 35) | Unclear |
+|---|---|---|---|---|---|
+| Size | Effects are small, in words | 24 (9) | 0 | 2 (2) | 2 |
+| | Zero or negative effects are plausible, in words | 21 (8) | 0 | 2 (2) | 2 |
+| | Numeric band or typical size | 12 (5) | 0 | 0 | 2 |
+| | Effect sizes from named earlier studies | 8 (4) | 2 | 1 (1) | 2 |
+| | Correction factor fitted on earlier human data | 8 (4) | 0 | 6 (5) | 0 |
+| | Correction factor set by the team | 5 (2) | 0 | 1 (1) | 0 |
+| Outcomes | Some outcomes change more, in words | 17 (7) | 2 | 1 (1) | 2 |
+| | Effect sizes per outcome from earlier studies | 11 (5) | 2 | 1 (1) | 2 |
+| | Bands that differ by outcome | 4 (3) | 0 | 0 | 2 |
+| Interventions | Which kinds of intervention work, in words | 5 (3) | 2 | 0 | 2 |
+| | Effect sizes per kind of intervention | 8 (4) | 2 | 0 | 2 |
+| Any element | | 24 (9) | | 9 (7) | |
+| Entered in the prompt | | 24 (9) | 0 | 3 (2) | 2 |
+| Entered through the code | | 14 (7) | 0 | 7 (6) | 0 |
+
+**Table B2. Blocks of effect information that occurred together.**
+
+| Size | Outcomes | Interventions | Forecasts | Personas |
+|---|---|---|---|---|
+| no | no | no | 7 | 26 |
+| yes | no | no | 5 | 8 |
+| yes | yes | no | 11 | 1 |
+| yes | yes | yes | 8 | 0 |
+
+Of the 24 forecast prompts with findings, 13 held findings or names of particular studies and 11 held general expectations only (5 teams each, one team with both).
+
+**Table B3. Earlier studies whose results were given to a model.** Teams, read from the coders' notes on prompts and deposited files. Our coding has no variable for this.
+
+| Study | Teams |
+|---|---|
+| Vlasceanu et al. (2024), megastudy of climate interventions | 5 (4 forecast teams, 1 persona team) |
+| Voelkel et al. (2026), megastudy of climate messages | 3 |
+| Rode et al. (2021), meta-analysis | 2 |
+| Goldwert et al. (2026) | 2 |
+
+Two further teams used Vlasceanu et al. (2024) in another way: one named it in the prompt without results, and one built its expectations per outcome from it.
+
+# Appendix C: persona scores with the noise of the persons removed {#appendix-c}
+
+The noise of a predicted effect is its variance across the redraws of the persons. For the error, we subtract the mean noise of the 208 predicted effects from the mean squared error before taking the root. For the correlation, we divide it by the square root of one minus the share of noise in the variance of the 208 predicted effects. Where that share is above one half, the corrected correlation is reported as not estimable.
+
+# Appendix D: how precise Q1 can be on the correlation {#appendix-d}
+
+The only source of uncertainty here is the human sample. The submissions of the benchmark stand in for the prediction sets of the experiment.
+
+**The material.** 2,000 simulated human samples, built from the redraws of the participants that are stored for the benchmark. Each of the 66 submissions has a correlation in each of the 2,000 samples.
+
+**One forecast against one persona prediction set.** For one forecast submission and one persona submission, we computed the difference of their two correlations in each of the 2,000 samples, and took the standard deviation of these 2,000 differences. Over all 1,085 pairs of a forecast and a persona submission, the median is 0.119.
+
+**Five against five.** We drew 5 forecast submissions from 5 teams and 5 persona submissions from 5 teams. In each of the 2,000 samples we computed the mean correlation of the 5 forecasts minus the mean correlation of the 5 persona submissions, and took the standard deviation of these 2,000 differences. Over 400 such draws, the median is 0.069.
+
+**What this means for the experiment.** Q1 is an average over five models. All five are compared with the same human sample, so the same noise hits all five. If the five models predict as differently as five teams did, the noise partly cancels and the standard error is 0.069. If the five models predict alike, averaging gains nothing and it stays at 0.119. We do not know yet how alike the five models will be.
+
+**The whole benchmark.** The mean of all 31 forecasts minus the mean of all 35 persona submissions has a standard deviation of 0.055 across the 2,000 samples. Many more prediction sets therefore lower the standard error only a little below the 0.069 of five against five.
+
+**Noise of the simulated persons.** It adds little: the two standard errors become 0.070 and 0.124.
+
+**From there to the numbers in section 5.5.** A 95% interval reaches 1.96 standard errors to each side, which gives ±0.14 and ±0.24. A difference is found with a probability of 80% if it is 2.8 standard errors large, which gives 0.20 and 0.35.
+
+**Limit.** Benchmark submissions differ more from each other than two settings of one prototype will. The noise of the forecast answers is unknown before the runs and is set to zero here.
+
+# Appendix E: how many answers the forecast teams combined {#appendix-e}
+
+For each of the 31 forecast submissions, our coding has one count: how many model answers stand behind one predicted effect. For a submission that combines several models, this is the total over all its models.
+
+**The 31 counts, sorted.**
+
+- One model (18 submissions): 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 5, 5, 6, 8, 10, 10, 54
+- Several models (13 submissions): 1, 14, 15, 30, 30, 32, 51, 52, 52, 52, 80, 80, 80
+
+**Medians over all submissions.** The median of all 31 counts is 8. It is 3 for the 18 submissions with one model and 51 for the 13 submissions with several models. Divided by each submission's number of models, the 13 have a median of about 10 answers per model.
+
+**Median over the submissions that combined answers.** Seven submissions are coded as resting on one answer per effect: the six with a count of 1, and the one with a count of 54, which made 54 calls for different demographic groups and asked each once. The other 24 submissions combined several answers:
+
+- One model (12 submissions): 2, 2, 3, 3, 3, 3, 5, 5, 6, 8, 10, 10
+- Several models (12 submissions): 14, 15, 30, 30, 32, 51, 52, 52, 52, 80, 80, 80
+
+The median of these 24 counts lies between the 12th and the 13th value, 10 and 14, and is 12.
+
+**What this means for the prototype.** No submission combined 12 answers. Every submission with one model is at 10 or below, and every submission that combined several models is at 14 or above. The prototype asks one model 12 times. This is about what one model contributed in the submissions with several models (10), and more than the teams used that asked one model repeatedly (median 4 among the 12 such submissions). We therefore report how the scores of the forecast prototype change with the number of answers, from 1 to 120 (Q5, section 5.3).
