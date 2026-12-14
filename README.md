@@ -2,7 +2,7 @@
 
 Experimental follow-up to the Silicon Sample Benchmark. A forecast prototype and a persona prototype predict the results of a megastudy, with the model, the effect information and reasoning made equal.
 
-**Status: first draft of the preregistration.** The registered run has not started. The registered version will be a release of this repository.
+**Status: preregistration, version of 2026-12-14.** The registered run has not started. The registered version is the release of this repository that is archived on Zenodo.
 
 ## Contents
 
@@ -16,6 +16,10 @@ Experimental follow-up to the Silicon Sample Benchmark. A forecast prototype and
 - `pipeline/`: the simulation pipeline with its prompts, the texts of the study, the persons and the settings of the models. Its own `README.md` describes it.
 - `figures/`: Figure 1 with its script, and the illustration figures.
 - `data_checksums.txt`: SHA-256 checksum of the file with the human data that the analysis reads. `software_versions.txt`: R and package versions.
+
+## License
+
+Creative Commons Attribution 4.0 International (CC BY 4.0), except for the data of the General Social Survey (see below).
 
 ## Data
 

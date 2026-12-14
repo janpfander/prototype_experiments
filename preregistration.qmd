@@ -1,6 +1,6 @@
 ---
 title: "Do forecasts predict a megastudy better than personas when model and effect information are equal?"
-subtitle: "An experimental follow-up to the Silicon Sample Benchmark. Preregistration, draft of 2026-12-14"
+subtitle: "An experimental follow-up to the Silicon Sample Benchmark. Preregistration, version of 2026-12-14"
 format:
   html:
     embed-resources: true
