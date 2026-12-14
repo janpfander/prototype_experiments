@@ -6,3 +6,4 @@ no_git/
 *_files/
 .quarto/
 CLAUDE.md
+!docs/index.html

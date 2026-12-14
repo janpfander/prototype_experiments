@@ -7,6 +7,7 @@ Experimental follow-up to the Silicon Sample Benchmark. A forecast prototype and
 ## Contents
 
 - `preregistration.qmd`: the preregistration. Render with `quarto render preregistration.qmd`.
+- `docs/index.html`: the rendered preregistration, to read in a browser at <https://janpfander.github.io/prototype_experiments/>.
 - `R/functions.R`, `R/01_analysis.R`: the registered analysis. `Rscript R/01_analysis.R [run_dir] [human_inputs] [out_dir]`, from the root of the repository.
 - `R/00_export_human_inputs.R`: exports the human side of the analysis (observed effects and the redraws of the participants) from the repository of the benchmark.
 - `R/02_illustration.R`: builds a simulated data set in the format of a run and makes the illustration figures of the preregistration from it. The data are random numbers.
